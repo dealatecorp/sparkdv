@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test:browser": "node scripts/interactions.mjs"
+    "test:browser": "node scripts/interactions.mjs",
+    "images:optimize": "node scripts/optimize-site-images.mjs",
+    "test:seo": "node scripts/seo-qa.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.0",
@@ -44,6 +46,7 @@
     "@types/react-dom": "^18.3.7",
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
+    "esbuild": "0.21.5",
     "prettier": "^3.9.10",
     "sharp": "^0.35.5",
     "typescript": "^7.0.2"

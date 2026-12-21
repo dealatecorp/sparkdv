@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import './brand-wordmark.css';
 
-const source = '/images/spark-dv-wordmark.png';
+const source = '/images/spark-dv-wordmark.webp';
 const wordmarkPattern = /(\bSPARK[ \u00a0\u2010-\u2015-]*DV\b(?!@|\.[a-z]{2,}\b))/gi;
 
 export function BrandWordmark({ label = 'SPARK-DV' }: { label?: string }) {

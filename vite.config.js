@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => {
   plugins: [react(), tailwindcss(), { name: 'sparkdv-api', configureServer: mountApi, configurePreviewServer: mountApi }],
   resolve: {alias: {'@': fileURLToPath(new URL('./src', import.meta.url))}},
   build: {
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {

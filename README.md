@@ -84,6 +84,12 @@ The user-supplied LiquidText component is integrated into both hero headline lin
 
 ### Vercel deployment
 
-Commit source files, `package.json`, `package-lock.json`, and `vercel.json`. Keep `node_modules/` and `dist/` out of Git: Windows-generated dependency launchers cannot be reused as Linux executables. The Vercel configuration installs with `npm ci`, builds with `npm run build`, and serves `dist/`. The SPA rewrite supports direct visits and refreshes on product and editorial routes.
+Commit source files, `package.json`, `package-lock.json`, and `vercel.json`. Keep `node_modules/` and `dist/` out of Git: Windows-generated dependency launchers cannot be reused as Linux executables. The Vercel configuration installs with `npm ci`, builds with `npm run build`, and serves `dist/`. The build prerenders valid routes into static HTML with page metadata, canonical links and structured data. Vercel serves extensionless URLs and a real 404 response for missing pages and assets. Only private order detail URLs use a rewrite.
+
+`src/seo.js` defines the canonical public routes used to generate `dist/sitemap.xml`. Account, cart, checkout, order pages and policy placeholders are marked `noindex` and excluded from the sitemap. Update `src/article-metadata.json` when changing article titles or summaries; the build verifies it against the article content. Old article query URLs and distributor aliases redirect to their canonical URLs.
+
+Run `npm run images:optimize` after adding product or editorial photographs to generate responsive WebP files and browser icons. Original artwork remains available. `src/product-images.json` and `src/responsive-images.json` record delivery variants and dimensions.
+
+With the built preview running on port 5194, run `npm run test:seo` to check public HTML, sitemap coverage, canonical links, internal links, image resources, carousel controls and mobile widths. Set `SEO_QA_URL=https://sparkdv.com` to also verify production 404 responses, private-page indexing rules and legacy redirects.
 
 After pushing the dependency-tracking fix, deploy the new commit. Redeploying the old commit will retain its tracked dependencies. If manually redeploying, turn off reuse of the existing build cache for the first corrected deployment.

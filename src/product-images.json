@@ -28,5 +28,77 @@
     "height": 1341,
     "src": "/images/products-optimized/nanion-pro-plus-gummies-960.webp",
     "srcSet": "/images/products-optimized/nanion-pro-plus-gummies-480.webp 480w, /images/products-optimized/nanion-pro-plus-gummies-960.webp 703w"
+  },
+  "nanion-lite-pro": {
+    "width": 561,
+    "height": 1280,
+    "src": "/images/products-optimized/nanion-lite-pro-561.webp",
+    "srcSet": "/images/products-optimized/nanion-lite-pro-480.webp 480w, /images/products-optimized/nanion-lite-pro-561.webp 561w"
+  },
+  "pobtura": {
+    "width": 1920,
+    "height": 916,
+    "src": "/images/products-optimized/pobtura-960.webp",
+    "srcSet": "/images/products-optimized/pobtura-480.webp 480w, /images/products-optimized/pobtura-960.webp 960w"
+  },
+  "nanohybrid-biocem": {
+    "width": 870,
+    "height": 850,
+    "src": "/images/products-optimized/nanohybrid-biocem-870.webp",
+    "srcSet": "/images/products-optimized/nanohybrid-biocem-480.webp 480w, /images/products-optimized/nanohybrid-biocem-870.webp 870w"
+  },
+  "marc": {
+    "width": 1833,
+    "height": 1759,
+    "src": "/images/products-optimized/marc-960.webp",
+    "srcSet": "/images/products-optimized/marc-480.webp 480w, /images/products-optimized/marc-960.webp 960w"
+  },
+  "marc-zirc": {
+    "width": 1028,
+    "height": 923,
+    "src": "/images/products-optimized/marc-zirc-960.webp",
+    "srcSet": "/images/products-optimized/marc-zirc-480.webp 480w, /images/products-optimized/marc-zirc-960.webp 960w"
+  },
+  "tac": {
+    "width": 2000,
+    "height": 2000,
+    "src": "/images/products-optimized/tac-960.webp",
+    "srcSet": "/images/products-optimized/tac-480.webp 480w, /images/products-optimized/tac-960.webp 960w"
+  },
+  "nanosilver-pro": {
+    "width": 1651,
+    "height": 1485,
+    "src": "/images/products-optimized/nanosilver-pro-960.webp",
+    "srcSet": "/images/products-optimized/nanosilver-pro-480.webp 480w, /images/products-optimized/nanosilver-pro-960.webp 960w"
+  },
+  "3d-flxpost": {
+    "width": 1965,
+    "height": 1967,
+    "src": "/images/products-optimized/3d-flxpost-960.webp",
+    "srcSet": "/images/products-optimized/3d-flxpost-480.webp 480w, /images/products-optimized/3d-flxpost-960.webp 960w"
+  },
+  "asm": {
+    "width": 1788,
+    "height": 592,
+    "src": "/images/products-optimized/asm-960.webp",
+    "srcSet": "/images/products-optimized/asm-480.webp 480w, /images/products-optimized/asm-960.webp 960w"
+  },
+  "pedo-spark-single": {
+    "width": 1264,
+    "height": 843,
+    "src": "/images/products-optimized/pedo-spark-single-960.webp",
+    "srcSet": "/images/products-optimized/pedo-spark-single-480.webp 480w, /images/products-optimized/pedo-spark-single-960.webp 960w"
+  },
+  "pedo-spark-three": {
+    "width": 1264,
+    "height": 848,
+    "src": "/images/products-optimized/pedo-spark-three-960.webp",
+    "srcSet": "/images/products-optimized/pedo-spark-three-480.webp 480w, /images/products-optimized/pedo-spark-three-960.webp 960w"
+  },
+  "endo-spark-permanent": {
+    "width": 1244,
+    "height": 848,
+    "src": "/images/products-optimized/endo-spark-permanent-960.webp",
+    "srcSet": "/images/products-optimized/endo-spark-permanent-480.webp 480w, /images/products-optimized/endo-spark-permanent-960.webp 960w"
   }
 }

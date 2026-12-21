@@ -4,5 +4,88 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/orders/:id([a-f0-9-]{36})",
+      "destination": "/orders"
+    },
+    {
+      "source": "/manage/orders/:id([a-f0-9-]{36})",
+      "destination": "/manage/orders"
+    }
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/distributors",
+      "destination": "/distributor",
+      "permanent": true
+    },
+    {
+      "source": "/distributor-pricing",
+      "destination": "/distributor",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "has": [
+        {
+          "type": "query",
+          "key": "article",
+          "value": "antibacterial-action"
+        }
+      ],
+      "destination": "/blogs/antibacterial-action",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "has": [
+        {
+          "type": "query",
+          "key": "article",
+          "value": "biofilm-disruption"
+        }
+      ],
+      "destination": "/blogs/biofilm-disruption",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "has": [
+        {
+          "type": "query",
+          "key": "article",
+          "value": "remineralization"
+        }
+      ],
+      "destination": "/blogs/remineralization",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "has": [
+        {
+          "type": "query",
+          "key": "article",
+          "value": "bioceramic-obturation"
+        }
+      ],
+      "destination": "/blogs/bioceramic-obturation",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "has": [
+        {
+          "type": "query",
+          "key": "article",
+          "value": "safety-nonstaining"
+        }
+      ],
+      "destination": "/blogs/safety-nonstaining",
+      "permanent": true
+    }
+  ]
 }

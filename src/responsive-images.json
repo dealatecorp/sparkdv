@@ -1,0 +1,650 @@
+{
+  "/images/blogs/blog-antibacterial-action.jpg": {
+    "width": 1376,
+    "height": 768,
+    "src": "/images/responsive/blogs-blog-antibacterial-action-jpg-1376.webp",
+    "srcSet": "/images/responsive/blogs-blog-antibacterial-action-jpg-480.webp 480w, /images/responsive/blogs-blog-antibacterial-action-jpg-960.webp 960w, /images/responsive/blogs-blog-antibacterial-action-jpg-1376.webp 1376w"
+  },
+  "/images/blogs/blog-bioceramic-obturation.jpg": {
+    "width": 1376,
+    "height": 768,
+    "src": "/images/responsive/blogs-blog-bioceramic-obturation-jpg-1376.webp",
+    "srcSet": "/images/responsive/blogs-blog-bioceramic-obturation-jpg-480.webp 480w, /images/responsive/blogs-blog-bioceramic-obturation-jpg-960.webp 960w, /images/responsive/blogs-blog-bioceramic-obturation-jpg-1376.webp 1376w"
+  },
+  "/images/blogs/blog-biofilm-disruption.jpg": {
+    "width": 1376,
+    "height": 768,
+    "src": "/images/responsive/blogs-blog-biofilm-disruption-jpg-1376.webp",
+    "srcSet": "/images/responsive/blogs-blog-biofilm-disruption-jpg-480.webp 480w, /images/responsive/blogs-blog-biofilm-disruption-jpg-960.webp 960w, /images/responsive/blogs-blog-biofilm-disruption-jpg-1376.webp 1376w"
+  },
+  "/images/blogs/blog-hero-lab.jpg": {
+    "width": 1376,
+    "height": 768,
+    "src": "/images/responsive/blogs-blog-hero-lab-jpg-1376.webp",
+    "srcSet": "/images/responsive/blogs-blog-hero-lab-jpg-480.webp 480w, /images/responsive/blogs-blog-hero-lab-jpg-960.webp 960w, /images/responsive/blogs-blog-hero-lab-jpg-1376.webp 1376w"
+  },
+  "/images/blogs/blog-remineralization.jpg": {
+    "width": 1376,
+    "height": 768,
+    "src": "/images/responsive/blogs-blog-remineralization-jpg-1376.webp",
+    "srcSet": "/images/responsive/blogs-blog-remineralization-jpg-480.webp 480w, /images/responsive/blogs-blog-remineralization-jpg-960.webp 960w, /images/responsive/blogs-blog-remineralization-jpg-1376.webp 1376w"
+  },
+  "/images/blogs/blog-safety-nonstaining.jpg": {
+    "width": 1376,
+    "height": 768,
+    "src": "/images/responsive/blogs-blog-safety-nonstaining-jpg-1376.webp",
+    "srcSet": "/images/responsive/blogs-blog-safety-nonstaining-jpg-480.webp 480w, /images/responsive/blogs-blog-safety-nonstaining-jpg-960.webp 960w, /images/responsive/blogs-blog-safety-nonstaining-jpg-1376.webp 1376w"
+  },
+  "/assets/campaigns/about-community.webp": {
+    "width": 900,
+    "height": 1350,
+    "src": "/images/responsive/campaigns-about-community-webp-900.webp",
+    "srcSet": "/images/responsive/campaigns-about-community-webp-480.webp 480w, /images/responsive/campaigns-about-community-webp-900.webp 900w"
+  },
+  "/assets/campaigns/about-family.webp": {
+    "width": 900,
+    "height": 1350,
+    "src": "/images/responsive/campaigns-about-family-webp-900.webp",
+    "srcSet": "/images/responsive/campaigns-about-family-webp-480.webp 480w, /images/responsive/campaigns-about-family-webp-900.webp 900w"
+  },
+  "/assets/campaigns/about-research.webp": {
+    "width": 900,
+    "height": 1350,
+    "src": "/images/responsive/campaigns-about-research-webp-900.webp",
+    "srcSet": "/images/responsive/campaigns-about-research-webp-480.webp 480w, /images/responsive/campaigns-about-research-webp-900.webp 900w"
+  },
+  "/assets/campaigns/contact-consultation.webp": {
+    "width": 1024,
+    "height": 1536,
+    "src": "/images/responsive/campaigns-contact-consultation-webp-1024.webp",
+    "srcSet": "/images/responsive/campaigns-contact-consultation-webp-480.webp 480w, /images/responsive/campaigns-contact-consultation-webp-960.webp 960w, /images/responsive/campaigns-contact-consultation-webp-1024.webp 1024w"
+  },
+  "/assets/campaigns/school-program.jpg": {
+    "width": 690,
+    "height": 460,
+    "src": "/images/responsive/campaigns-school-program-jpg-690.webp",
+    "srcSet": "/images/responsive/campaigns-school-program-jpg-480.webp 480w, /images/responsive/campaigns-school-program-jpg-690.webp 690w"
+  },
+  "/assets/campaigns/school-program.webp": {
+    "width": 690,
+    "height": 460,
+    "src": "/images/responsive/campaigns-school-program-webp-690.webp",
+    "srcSet": "/images/responsive/campaigns-school-program-webp-480.webp 480w, /images/responsive/campaigns-school-program-webp-690.webp 690w"
+  },
+  "/assets/research/asm-case-fig01.jpg": {
+    "width": 553,
+    "height": 603,
+    "src": "/images/responsive/research-asm-case-fig01-jpg-553.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig01-jpg-480.webp 480w, /images/responsive/research-asm-case-fig01-jpg-553.webp 553w"
+  },
+  "/assets/research/asm-case-fig01.webp": {
+    "width": 553,
+    "height": 603,
+    "src": "/images/responsive/research-asm-case-fig01-webp-553.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig01-webp-480.webp 480w, /images/responsive/research-asm-case-fig01-webp-553.webp 553w"
+  },
+  "/assets/research/asm-case-fig02.jpg": {
+    "width": 409,
+    "height": 377,
+    "src": "/images/responsive/research-asm-case-fig02-jpg-409.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig02-jpg-409.webp 409w"
+  },
+  "/assets/research/asm-case-fig02.webp": {
+    "width": 409,
+    "height": 377,
+    "src": "/images/responsive/research-asm-case-fig02-webp-409.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig02-webp-409.webp 409w"
+  },
+  "/assets/research/asm-case-fig03.jpg": {
+    "width": 578,
+    "height": 588,
+    "src": "/images/responsive/research-asm-case-fig03-jpg-578.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig03-jpg-480.webp 480w, /images/responsive/research-asm-case-fig03-jpg-578.webp 578w"
+  },
+  "/assets/research/asm-case-fig03.webp": {
+    "width": 578,
+    "height": 588,
+    "src": "/images/responsive/research-asm-case-fig03-webp-578.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig03-webp-480.webp 480w, /images/responsive/research-asm-case-fig03-webp-578.webp 578w"
+  },
+  "/assets/research/asm-case-fig04.jpg": {
+    "width": 721,
+    "height": 570,
+    "src": "/images/responsive/research-asm-case-fig04-jpg-721.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig04-jpg-480.webp 480w, /images/responsive/research-asm-case-fig04-jpg-721.webp 721w"
+  },
+  "/assets/research/asm-case-fig04.webp": {
+    "width": 721,
+    "height": 570,
+    "src": "/images/responsive/research-asm-case-fig04-webp-721.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig04-webp-480.webp 480w, /images/responsive/research-asm-case-fig04-webp-721.webp 721w"
+  },
+  "/assets/research/asm-case-fig05.jpg": {
+    "width": 931,
+    "height": 843,
+    "src": "/images/responsive/research-asm-case-fig05-jpg-931.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig05-jpg-480.webp 480w, /images/responsive/research-asm-case-fig05-jpg-931.webp 931w"
+  },
+  "/assets/research/asm-case-fig05.webp": {
+    "width": 931,
+    "height": 843,
+    "src": "/images/responsive/research-asm-case-fig05-webp-931.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig05-webp-480.webp 480w, /images/responsive/research-asm-case-fig05-webp-931.webp 931w"
+  },
+  "/assets/research/asm-case-fig06.jpg": {
+    "width": 919,
+    "height": 646,
+    "src": "/images/responsive/research-asm-case-fig06-jpg-919.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig06-jpg-480.webp 480w, /images/responsive/research-asm-case-fig06-jpg-919.webp 919w"
+  },
+  "/assets/research/asm-case-fig06.webp": {
+    "width": 919,
+    "height": 646,
+    "src": "/images/responsive/research-asm-case-fig06-webp-919.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig06-webp-480.webp 480w, /images/responsive/research-asm-case-fig06-webp-919.webp 919w"
+  },
+  "/assets/research/asm-case-fig07.jpg": {
+    "width": 922,
+    "height": 749,
+    "src": "/images/responsive/research-asm-case-fig07-jpg-922.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig07-jpg-480.webp 480w, /images/responsive/research-asm-case-fig07-jpg-922.webp 922w"
+  },
+  "/assets/research/asm-case-fig07.webp": {
+    "width": 922,
+    "height": 749,
+    "src": "/images/responsive/research-asm-case-fig07-webp-922.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig07-webp-480.webp 480w, /images/responsive/research-asm-case-fig07-webp-922.webp 922w"
+  },
+  "/assets/research/asm-case-fig08.jpg": {
+    "width": 756,
+    "height": 771,
+    "src": "/images/responsive/research-asm-case-fig08-jpg-756.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig08-jpg-480.webp 480w, /images/responsive/research-asm-case-fig08-jpg-756.webp 756w"
+  },
+  "/assets/research/asm-case-fig08.webp": {
+    "width": 756,
+    "height": 771,
+    "src": "/images/responsive/research-asm-case-fig08-webp-756.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig08-webp-480.webp 480w, /images/responsive/research-asm-case-fig08-webp-756.webp 756w"
+  },
+  "/assets/research/asm-case-fig09.jpg": {
+    "width": 1016,
+    "height": 599,
+    "src": "/images/responsive/research-asm-case-fig09-jpg-1016.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig09-jpg-480.webp 480w, /images/responsive/research-asm-case-fig09-jpg-960.webp 960w, /images/responsive/research-asm-case-fig09-jpg-1016.webp 1016w"
+  },
+  "/assets/research/asm-case-fig09.webp": {
+    "width": 1016,
+    "height": 599,
+    "src": "/images/responsive/research-asm-case-fig09-webp-1016.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig09-webp-480.webp 480w, /images/responsive/research-asm-case-fig09-webp-960.webp 960w, /images/responsive/research-asm-case-fig09-webp-1016.webp 1016w"
+  },
+  "/assets/research/asm-case-fig10.jpg": {
+    "width": 864,
+    "height": 531,
+    "src": "/images/responsive/research-asm-case-fig10-jpg-864.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig10-jpg-480.webp 480w, /images/responsive/research-asm-case-fig10-jpg-864.webp 864w"
+  },
+  "/assets/research/asm-case-fig10.webp": {
+    "width": 864,
+    "height": 531,
+    "src": "/images/responsive/research-asm-case-fig10-webp-864.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig10-webp-480.webp 480w, /images/responsive/research-asm-case-fig10-webp-864.webp 864w"
+  },
+  "/assets/research/asm-case-fig11.jpg": {
+    "width": 560,
+    "height": 471,
+    "src": "/images/responsive/research-asm-case-fig11-jpg-560.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig11-jpg-480.webp 480w, /images/responsive/research-asm-case-fig11-jpg-560.webp 560w"
+  },
+  "/assets/research/asm-case-fig11.webp": {
+    "width": 560,
+    "height": 471,
+    "src": "/images/responsive/research-asm-case-fig11-webp-560.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig11-webp-480.webp 480w, /images/responsive/research-asm-case-fig11-webp-560.webp 560w"
+  },
+  "/assets/research/asm-case-fig12.jpg": {
+    "width": 947,
+    "height": 762,
+    "src": "/images/responsive/research-asm-case-fig12-jpg-947.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig12-jpg-480.webp 480w, /images/responsive/research-asm-case-fig12-jpg-947.webp 947w"
+  },
+  "/assets/research/asm-case-fig12.webp": {
+    "width": 947,
+    "height": 762,
+    "src": "/images/responsive/research-asm-case-fig12-webp-947.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig12-webp-480.webp 480w, /images/responsive/research-asm-case-fig12-webp-947.webp 947w"
+  },
+  "/assets/research/asm-case-fig13.jpg": {
+    "width": 888,
+    "height": 706,
+    "src": "/images/responsive/research-asm-case-fig13-jpg-888.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig13-jpg-480.webp 480w, /images/responsive/research-asm-case-fig13-jpg-888.webp 888w"
+  },
+  "/assets/research/asm-case-fig13.webp": {
+    "width": 888,
+    "height": 706,
+    "src": "/images/responsive/research-asm-case-fig13-webp-888.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig13-webp-480.webp 480w, /images/responsive/research-asm-case-fig13-webp-888.webp 888w"
+  },
+  "/assets/research/asm-case-fig14.jpg": {
+    "width": 919,
+    "height": 618,
+    "src": "/images/responsive/research-asm-case-fig14-jpg-919.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig14-jpg-480.webp 480w, /images/responsive/research-asm-case-fig14-jpg-919.webp 919w"
+  },
+  "/assets/research/asm-case-fig14.webp": {
+    "width": 919,
+    "height": 618,
+    "src": "/images/responsive/research-asm-case-fig14-webp-919.webp",
+    "srcSet": "/images/responsive/research-asm-case-fig14-webp-480.webp 480w, /images/responsive/research-asm-case-fig14-webp-919.webp 919w"
+  },
+  "/assets/research/caries-causing-agents-ash5odDj.png": {
+    "width": 1128,
+    "height": 996,
+    "src": "/images/responsive/research-caries-causing-agents-ash5odDj-png-1128.webp",
+    "srcSet": "/images/responsive/research-caries-causing-agents-ash5odDj-png-480.webp 480w, /images/responsive/research-caries-causing-agents-ash5odDj-png-960.webp 960w, /images/responsive/research-caries-causing-agents-ash5odDj-png-1128.webp 1128w"
+  },
+  "/assets/research/caries-causing-agents-ash5odDj.webp": {
+    "width": 1128,
+    "height": 996,
+    "src": "/images/responsive/research-caries-causing-agents-ash5odDj-webp-1128.webp",
+    "srcSet": "/images/responsive/research-caries-causing-agents-ash5odDj-webp-480.webp 480w, /images/responsive/research-caries-causing-agents-ash5odDj-webp-960.webp 960w, /images/responsive/research-caries-causing-agents-ash5odDj-webp-1128.webp 1128w"
+  },
+  "/assets/research/endo-spark-pack.png": {
+    "width": 1244,
+    "height": 848,
+    "src": "/images/responsive/research-endo-spark-pack-png-1244.webp",
+    "srcSet": "/images/responsive/research-endo-spark-pack-png-480.webp 480w, /images/responsive/research-endo-spark-pack-png-960.webp 960w, /images/responsive/research-endo-spark-pack-png-1244.webp 1244w"
+  },
+  "/assets/research/endo-spark-pack.webp": {
+    "width": 1244,
+    "height": 848,
+    "src": "/images/responsive/research-endo-spark-pack-webp-1244.webp",
+    "srcSet": "/images/responsive/research-endo-spark-pack-webp-480.webp 480w, /images/responsive/research-endo-spark-pack-webp-960.webp 960w, /images/responsive/research-endo-spark-pack-webp-1244.webp 1244w"
+  },
+  "/assets/research/flxpost-case-core.png": {
+    "width": 1920,
+    "height": 614,
+    "src": "/images/responsive/research-flxpost-case-core-png-1440.webp",
+    "srcSet": "/images/responsive/research-flxpost-case-core-png-480.webp 480w, /images/responsive/research-flxpost-case-core-png-960.webp 960w, /images/responsive/research-flxpost-case-core-png-1440.webp 1440w"
+  },
+  "/assets/research/flxpost-case-core.webp": {
+    "width": 1600,
+    "height": 512,
+    "src": "/images/responsive/research-flxpost-case-core-webp-1440.webp",
+    "srcSet": "/images/responsive/research-flxpost-case-core-webp-480.webp 480w, /images/responsive/research-flxpost-case-core-webp-960.webp 960w, /images/responsive/research-flxpost-case-core-webp-1440.webp 1440w"
+  },
+  "/assets/research/flxpost-case-crown.png": {
+    "width": 1280,
+    "height": 648,
+    "src": "/images/responsive/research-flxpost-case-crown-png-1280.webp",
+    "srcSet": "/images/responsive/research-flxpost-case-crown-png-480.webp 480w, /images/responsive/research-flxpost-case-crown-png-960.webp 960w, /images/responsive/research-flxpost-case-crown-png-1280.webp 1280w"
+  },
+  "/assets/research/flxpost-case-crown.webp": {
+    "width": 1280,
+    "height": 648,
+    "src": "/images/responsive/research-flxpost-case-crown-webp-1280.webp",
+    "srcSet": "/images/responsive/research-flxpost-case-crown-webp-480.webp 480w, /images/responsive/research-flxpost-case-crown-webp-960.webp 960w, /images/responsive/research-flxpost-case-crown-webp-1280.webp 1280w"
+  },
+  "/assets/research/flxpost-case-posts.png": {
+    "width": 1600,
+    "height": 833,
+    "src": "/images/responsive/research-flxpost-case-posts-png-1440.webp",
+    "srcSet": "/images/responsive/research-flxpost-case-posts-png-480.webp 480w, /images/responsive/research-flxpost-case-posts-png-960.webp 960w, /images/responsive/research-flxpost-case-posts-png-1440.webp 1440w"
+  },
+  "/assets/research/flxpost-case-posts.webp": {
+    "width": 1600,
+    "height": 833,
+    "src": "/images/responsive/research-flxpost-case-posts-webp-1440.webp",
+    "srcSet": "/images/responsive/research-flxpost-case-posts-webp-480.webp 480w, /images/responsive/research-flxpost-case-posts-webp-960.webp 960w, /images/responsive/research-flxpost-case-posts-webp-1440.webp 1440w"
+  },
+  "/assets/research/flxpost-case-preop.png": {
+    "width": 1324,
+    "height": 771,
+    "src": "/images/responsive/research-flxpost-case-preop-png-1324.webp",
+    "srcSet": "/images/responsive/research-flxpost-case-preop-png-480.webp 480w, /images/responsive/research-flxpost-case-preop-png-960.webp 960w, /images/responsive/research-flxpost-case-preop-png-1324.webp 1324w"
+  },
+  "/assets/research/flxpost-case-preop.webp": {
+    "width": 1324,
+    "height": 771,
+    "src": "/images/responsive/research-flxpost-case-preop-webp-1324.webp",
+    "srcSet": "/images/responsive/research-flxpost-case-preop-webp-480.webp 480w, /images/responsive/research-flxpost-case-preop-webp-960.webp 960w, /images/responsive/research-flxpost-case-preop-webp-1324.webp 1324w"
+  },
+  "/assets/research/flxpost-design-architecture-LYIQSNGS.png": {
+    "width": 487,
+    "height": 810,
+    "src": "/images/responsive/research-flxpost-design-architecture-LYIQSNGS-png-487.webp",
+    "srcSet": "/images/responsive/research-flxpost-design-architecture-LYIQSNGS-png-480.webp 480w, /images/responsive/research-flxpost-design-architecture-LYIQSNGS-png-487.webp 487w"
+  },
+  "/assets/research/flxpost-design-architecture-LYIQSNGS.webp": {
+    "width": 487,
+    "height": 810,
+    "src": "/images/responsive/research-flxpost-design-architecture-LYIQSNGS-webp-487.webp",
+    "srcSet": "/images/responsive/research-flxpost-design-architecture-LYIQSNGS-webp-480.webp 480w, /images/responsive/research-flxpost-design-architecture-LYIQSNGS-webp-487.webp 487w"
+  },
+  "/assets/research/marc-bfs-performance-DvvknO2d.png": {
+    "width": 439,
+    "height": 583,
+    "src": "/images/responsive/research-marc-bfs-performance-DvvknO2d-png-439.webp",
+    "srcSet": "/images/responsive/research-marc-bfs-performance-DvvknO2d-png-439.webp 439w"
+  },
+  "/assets/research/marc-bfs-performance-DvvknO2d.webp": {
+    "width": 439,
+    "height": 583,
+    "src": "/images/responsive/research-marc-bfs-performance-DvvknO2d-webp-439.webp",
+    "srcSet": "/images/responsive/research-marc-bfs-performance-DvvknO2d-webp-439.webp 439w"
+  },
+  "/assets/research/marc-crown-sizes--j5BhU-y.jpg": {
+    "width": 1264,
+    "height": 711,
+    "src": "/images/responsive/research-marc-crown-sizes--j5BhU-y-jpg-1264.webp",
+    "srcSet": "/images/responsive/research-marc-crown-sizes--j5BhU-y-jpg-480.webp 480w, /images/responsive/research-marc-crown-sizes--j5BhU-y-jpg-960.webp 960w, /images/responsive/research-marc-crown-sizes--j5BhU-y-jpg-1264.webp 1264w"
+  },
+  "/assets/research/marc-crown-sizes--j5BhU-y.webp": {
+    "width": 1264,
+    "height": 711,
+    "src": "/images/responsive/research-marc-crown-sizes--j5BhU-y-webp-1264.webp",
+    "srcSet": "/images/responsive/research-marc-crown-sizes--j5BhU-y-webp-480.webp 480w, /images/responsive/research-marc-crown-sizes--j5BhU-y-webp-960.webp 960w, /images/responsive/research-marc-crown-sizes--j5BhU-y-webp-1264.webp 1264w"
+  },
+  "/assets/research/nanion-bottle-2Q8lm3AK.jpg": {
+    "width": 1200,
+    "height": 896,
+    "src": "/images/responsive/research-nanion-bottle-2Q8lm3AK-jpg-1200.webp",
+    "srcSet": "/images/responsive/research-nanion-bottle-2Q8lm3AK-jpg-480.webp 480w, /images/responsive/research-nanion-bottle-2Q8lm3AK-jpg-960.webp 960w, /images/responsive/research-nanion-bottle-2Q8lm3AK-jpg-1200.webp 1200w"
+  },
+  "/assets/research/nanion-bottle-2Q8lm3AK.webp": {
+    "width": 1200,
+    "height": 896,
+    "src": "/images/responsive/research-nanion-bottle-2Q8lm3AK-webp-1200.webp",
+    "srcSet": "/images/responsive/research-nanion-bottle-2Q8lm3AK-webp-480.webp 480w, /images/responsive/research-nanion-bottle-2Q8lm3AK-webp-960.webp 960w, /images/responsive/research-nanion-bottle-2Q8lm3AK-webp-1200.webp 1200w"
+  },
+  "/assets/research/nanion-gummies-mechanism.png": {
+    "width": 1408,
+    "height": 768,
+    "src": "/images/responsive/research-nanion-gummies-mechanism-png-1408.webp",
+    "srcSet": "/images/responsive/research-nanion-gummies-mechanism-png-480.webp 480w, /images/responsive/research-nanion-gummies-mechanism-png-960.webp 960w, /images/responsive/research-nanion-gummies-mechanism-png-1408.webp 1408w"
+  },
+  "/assets/research/nanion-gummies-mechanism.webp": {
+    "width": 1408,
+    "height": 768,
+    "src": "/images/responsive/research-nanion-gummies-mechanism-webp-1408.webp",
+    "srcSet": "/images/responsive/research-nanion-gummies-mechanism-webp-480.webp 480w, /images/responsive/research-nanion-gummies-mechanism-webp-960.webp 960w, /images/responsive/research-nanion-gummies-mechanism-webp-1408.webp 1408w"
+  },
+  "/assets/research/nanion-lite-pro-fThDTofj.jpg": {
+    "width": 561,
+    "height": 1280,
+    "src": "/images/responsive/research-nanion-lite-pro-fThDTofj-jpg-561.webp",
+    "srcSet": "/images/responsive/research-nanion-lite-pro-fThDTofj-jpg-480.webp 480w, /images/responsive/research-nanion-lite-pro-fThDTofj-jpg-561.webp 561w"
+  },
+  "/assets/research/nanion-lite-pro-fThDTofj.webp": {
+    "width": 561,
+    "height": 1280,
+    "src": "/images/responsive/research-nanion-lite-pro-fThDTofj-webp-561.webp",
+    "srcSet": "/images/responsive/research-nanion-lite-pro-fThDTofj-webp-480.webp 480w, /images/responsive/research-nanion-lite-pro-fThDTofj-webp-561.webp 561w"
+  },
+  "/assets/research/nanion-pro-plus-gummies-bottle.png": {
+    "width": 896,
+    "height": 1194,
+    "src": "/images/responsive/research-nanion-pro-plus-gummies-bottle-png-896.webp",
+    "srcSet": "/images/responsive/research-nanion-pro-plus-gummies-bottle-png-480.webp 480w, /images/responsive/research-nanion-pro-plus-gummies-bottle-png-896.webp 896w"
+  },
+  "/assets/research/nanion-pro-plus-gummies-bottle.webp": {
+    "width": 896,
+    "height": 1194,
+    "src": "/images/responsive/research-nanion-pro-plus-gummies-bottle-webp-896.webp",
+    "srcSet": "/images/responsive/research-nanion-pro-plus-gummies-bottle-webp-480.webp 480w, /images/responsive/research-nanion-pro-plus-gummies-bottle-webp-896.webp 896w"
+  },
+  "/assets/research/nanion-swish-badge-DKBDMZGp.jpg": {
+    "width": 343,
+    "height": 512,
+    "src": "/images/responsive/research-nanion-swish-badge-DKBDMZGp-jpg-343.webp",
+    "srcSet": "/images/responsive/research-nanion-swish-badge-DKBDMZGp-jpg-343.webp 343w"
+  },
+  "/assets/research/nanion-swish-badge-DKBDMZGp.webp": {
+    "width": 343,
+    "height": 512,
+    "src": "/images/responsive/research-nanion-swish-badge-DKBDMZGp-webp-343.webp",
+    "srcSet": "/images/responsive/research-nanion-swish-badge-DKBDMZGp-webp-343.webp 343w"
+  },
+  "/assets/research/nanion-swish-bottle-BjOFe7N8.jpg": {
+    "width": 832,
+    "height": 1248,
+    "src": "/images/responsive/research-nanion-swish-bottle-BjOFe7N8-jpg-832.webp",
+    "srcSet": "/images/responsive/research-nanion-swish-bottle-BjOFe7N8-jpg-480.webp 480w, /images/responsive/research-nanion-swish-bottle-BjOFe7N8-jpg-832.webp 832w"
+  },
+  "/assets/research/nanion-swish-bottle-BjOFe7N8.webp": {
+    "width": 832,
+    "height": 1248,
+    "src": "/images/responsive/research-nanion-swish-bottle-BjOFe7N8-webp-832.webp",
+    "srcSet": "/images/responsive/research-nanion-swish-bottle-BjOFe7N8-webp-480.webp 480w, /images/responsive/research-nanion-swish-bottle-BjOFe7N8-webp-832.webp 832w"
+  },
+  "/assets/research/nanion-swish-mechanism-BSxcfjjw.png": {
+    "width": 1444,
+    "height": 787,
+    "src": "/images/responsive/research-nanion-swish-mechanism-BSxcfjjw-png-1440.webp",
+    "srcSet": "/images/responsive/research-nanion-swish-mechanism-BSxcfjjw-png-480.webp 480w, /images/responsive/research-nanion-swish-mechanism-BSxcfjjw-png-960.webp 960w, /images/responsive/research-nanion-swish-mechanism-BSxcfjjw-png-1440.webp 1440w"
+  },
+  "/assets/research/nanion-swish-mechanism-BSxcfjjw.webp": {
+    "width": 1444,
+    "height": 787,
+    "src": "/images/responsive/research-nanion-swish-mechanism-BSxcfjjw-webp-1440.webp",
+    "srcSet": "/images/responsive/research-nanion-swish-mechanism-BSxcfjjw-webp-480.webp 480w, /images/responsive/research-nanion-swish-mechanism-BSxcfjjw-webp-960.webp 960w, /images/responsive/research-nanion-swish-mechanism-BSxcfjjw-webp-1440.webp 1440w"
+  },
+  "/assets/research/nanohybrid-biocem-diagram-B-NQxN-U.png": {
+    "width": 944,
+    "height": 1125,
+    "src": "/images/responsive/research-nanohybrid-biocem-diagram-B-NQxN-U-png-944.webp",
+    "srcSet": "/images/responsive/research-nanohybrid-biocem-diagram-B-NQxN-U-png-480.webp 480w, /images/responsive/research-nanohybrid-biocem-diagram-B-NQxN-U-png-944.webp 944w"
+  },
+  "/assets/research/nanohybrid-biocem-diagram-B-NQxN-U.webp": {
+    "width": 944,
+    "height": 1125,
+    "src": "/images/responsive/research-nanohybrid-biocem-diagram-B-NQxN-U-webp-944.webp",
+    "srcSet": "/images/responsive/research-nanohybrid-biocem-diagram-B-NQxN-U-webp-480.webp 480w, /images/responsive/research-nanohybrid-biocem-diagram-B-NQxN-U-webp-944.webp 944w"
+  },
+  "/assets/research/nanosilver-pro-mechanism-JyGGAOSU.png": {
+    "width": 1453,
+    "height": 772,
+    "src": "/images/responsive/research-nanosilver-pro-mechanism-JyGGAOSU-png-1440.webp",
+    "srcSet": "/images/responsive/research-nanosilver-pro-mechanism-JyGGAOSU-png-480.webp 480w, /images/responsive/research-nanosilver-pro-mechanism-JyGGAOSU-png-960.webp 960w, /images/responsive/research-nanosilver-pro-mechanism-JyGGAOSU-png-1440.webp 1440w"
+  },
+  "/assets/research/nanosilver-pro-mechanism-JyGGAOSU.webp": {
+    "width": 1453,
+    "height": 772,
+    "src": "/images/responsive/research-nanosilver-pro-mechanism-JyGGAOSU-webp-1440.webp",
+    "srcSet": "/images/responsive/research-nanosilver-pro-mechanism-JyGGAOSU-webp-480.webp 480w, /images/responsive/research-nanosilver-pro-mechanism-JyGGAOSU-webp-960.webp 960w, /images/responsive/research-nanosilver-pro-mechanism-JyGGAOSU-webp-1440.webp 1440w"
+  },
+  "/assets/research/nsf-antibacterial-diagram-Dp4Pyfpy.png": {
+    "width": 946,
+    "height": 547,
+    "src": "/images/responsive/research-nsf-antibacterial-diagram-Dp4Pyfpy-png-946.webp",
+    "srcSet": "/images/responsive/research-nsf-antibacterial-diagram-Dp4Pyfpy-png-480.webp 480w, /images/responsive/research-nsf-antibacterial-diagram-Dp4Pyfpy-png-946.webp 946w"
+  },
+  "/assets/research/nsf-antibacterial-diagram-Dp4Pyfpy.webp": {
+    "width": 946,
+    "height": 547,
+    "src": "/images/responsive/research-nsf-antibacterial-diagram-Dp4Pyfpy-webp-946.webp",
+    "srcSet": "/images/responsive/research-nsf-antibacterial-diagram-Dp4Pyfpy-webp-480.webp 480w, /images/responsive/research-nsf-antibacterial-diagram-Dp4Pyfpy-webp-946.webp 946w"
+  },
+  "/assets/research/nsf-biofilm-diagram-LxLNoosV.png": {
+    "width": 1045,
+    "height": 628,
+    "src": "/images/responsive/research-nsf-biofilm-diagram-LxLNoosV-png-1045.webp",
+    "srcSet": "/images/responsive/research-nsf-biofilm-diagram-LxLNoosV-png-480.webp 480w, /images/responsive/research-nsf-biofilm-diagram-LxLNoosV-png-960.webp 960w, /images/responsive/research-nsf-biofilm-diagram-LxLNoosV-png-1045.webp 1045w"
+  },
+  "/assets/research/nsf-biofilm-diagram-LxLNoosV.webp": {
+    "width": 1045,
+    "height": 628,
+    "src": "/images/responsive/research-nsf-biofilm-diagram-LxLNoosV-webp-1045.webp",
+    "srcSet": "/images/responsive/research-nsf-biofilm-diagram-LxLNoosV-webp-480.webp 480w, /images/responsive/research-nsf-biofilm-diagram-LxLNoosV-webp-960.webp 960w, /images/responsive/research-nsf-biofilm-diagram-LxLNoosV-webp-1045.webp 1045w"
+  },
+  "/assets/research/nsf-mechanism-diagram-DeOHIhuL.png": {
+    "width": 949,
+    "height": 543,
+    "src": "/images/responsive/research-nsf-mechanism-diagram-DeOHIhuL-png-949.webp",
+    "srcSet": "/images/responsive/research-nsf-mechanism-diagram-DeOHIhuL-png-480.webp 480w, /images/responsive/research-nsf-mechanism-diagram-DeOHIhuL-png-949.webp 949w"
+  },
+  "/assets/research/nsf-mechanism-diagram-DeOHIhuL.webp": {
+    "width": 949,
+    "height": 543,
+    "src": "/images/responsive/research-nsf-mechanism-diagram-DeOHIhuL-webp-949.webp",
+    "srcSet": "/images/responsive/research-nsf-mechanism-diagram-DeOHIhuL-webp-480.webp 480w, /images/responsive/research-nsf-mechanism-diagram-DeOHIhuL-webp-949.webp 949w"
+  },
+  "/assets/research/nsf-remineralization-diagram-wFf-cVns.png": {
+    "width": 559,
+    "height": 550,
+    "src": "/images/responsive/research-nsf-remineralization-diagram-wFf-cVns-png-559.webp",
+    "srcSet": "/images/responsive/research-nsf-remineralization-diagram-wFf-cVns-png-480.webp 480w, /images/responsive/research-nsf-remineralization-diagram-wFf-cVns-png-559.webp 559w"
+  },
+  "/assets/research/nsf-remineralization-diagram-wFf-cVns.webp": {
+    "width": 559,
+    "height": 550,
+    "src": "/images/responsive/research-nsf-remineralization-diagram-wFf-cVns-webp-559.webp",
+    "srcSet": "/images/responsive/research-nsf-remineralization-diagram-wFf-cVns-webp-480.webp 480w, /images/responsive/research-nsf-remineralization-diagram-wFf-cVns-webp-559.webp 559w"
+  },
+  "/assets/research/pedo-spark-single-pack.png": {
+    "width": 1264,
+    "height": 843,
+    "src": "/images/responsive/research-pedo-spark-single-pack-png-1264.webp",
+    "srcSet": "/images/responsive/research-pedo-spark-single-pack-png-480.webp 480w, /images/responsive/research-pedo-spark-single-pack-png-960.webp 960w, /images/responsive/research-pedo-spark-single-pack-png-1264.webp 1264w"
+  },
+  "/assets/research/pedo-spark-single-pack.webp": {
+    "width": 1264,
+    "height": 843,
+    "src": "/images/responsive/research-pedo-spark-single-pack-webp-1264.webp",
+    "srcSet": "/images/responsive/research-pedo-spark-single-pack-webp-480.webp 480w, /images/responsive/research-pedo-spark-single-pack-webp-960.webp 960w, /images/responsive/research-pedo-spark-single-pack-webp-1264.webp 1264w"
+  },
+  "/assets/research/pedo-spark-three-pack.png": {
+    "width": 1264,
+    "height": 848,
+    "src": "/images/responsive/research-pedo-spark-three-pack-png-1264.webp",
+    "srcSet": "/images/responsive/research-pedo-spark-three-pack-png-480.webp 480w, /images/responsive/research-pedo-spark-three-pack-png-960.webp 960w, /images/responsive/research-pedo-spark-three-pack-png-1264.webp 1264w"
+  },
+  "/assets/research/pedo-spark-three-pack.webp": {
+    "width": 1264,
+    "height": 848,
+    "src": "/images/responsive/research-pedo-spark-three-pack-webp-1264.webp",
+    "srcSet": "/images/responsive/research-pedo-spark-three-pack-webp-480.webp 480w, /images/responsive/research-pedo-spark-three-pack-webp-960.webp 960w, /images/responsive/research-pedo-spark-three-pack-webp-1264.webp 1264w"
+  },
+  "/assets/research/pobtura-biomineralisation-Dqpy665I.png": {
+    "width": 899,
+    "height": 354,
+    "src": "/images/responsive/research-pobtura-biomineralisation-Dqpy665I-png-899.webp",
+    "srcSet": "/images/responsive/research-pobtura-biomineralisation-Dqpy665I-png-480.webp 480w, /images/responsive/research-pobtura-biomineralisation-Dqpy665I-png-899.webp 899w"
+  },
+  "/assets/research/pobtura-biomineralisation-Dqpy665I.webp": {
+    "width": 899,
+    "height": 354,
+    "src": "/images/responsive/research-pobtura-biomineralisation-Dqpy665I-webp-899.webp",
+    "srcSet": "/images/responsive/research-pobtura-biomineralisation-Dqpy665I-webp-480.webp 480w, /images/responsive/research-pobtura-biomineralisation-Dqpy665I-webp-899.webp 899w"
+  },
+  "/assets/research/pobtura-dentist.png": {
+    "width": 1080,
+    "height": 1370,
+    "src": "/images/responsive/research-pobtura-dentist-png-1080.webp",
+    "srcSet": "/images/responsive/research-pobtura-dentist-png-480.webp 480w, /images/responsive/research-pobtura-dentist-png-960.webp 960w, /images/responsive/research-pobtura-dentist-png-1080.webp 1080w"
+  },
+  "/assets/research/pobtura-dentist.webp": {
+    "width": 1080,
+    "height": 1370,
+    "src": "/images/responsive/research-pobtura-dentist-webp-1080.webp",
+    "srcSet": "/images/responsive/research-pobtura-dentist-webp-480.webp 480w, /images/responsive/research-pobtura-dentist-webp-960.webp 960w, /images/responsive/research-pobtura-dentist-webp-1080.webp 1080w"
+  },
+  "/assets/research/pobtura-followup.png": {
+    "width": 1266,
+    "height": 1444,
+    "src": "/images/responsive/research-pobtura-followup-png-1266.webp",
+    "srcSet": "/images/responsive/research-pobtura-followup-png-480.webp 480w, /images/responsive/research-pobtura-followup-png-960.webp 960w, /images/responsive/research-pobtura-followup-png-1266.webp 1266w"
+  },
+  "/assets/research/pobtura-followup.webp": {
+    "width": 1266,
+    "height": 1444,
+    "src": "/images/responsive/research-pobtura-followup-webp-1266.webp",
+    "srcSet": "/images/responsive/research-pobtura-followup-webp-480.webp 480w, /images/responsive/research-pobtura-followup-webp-960.webp 960w, /images/responsive/research-pobtura-followup-webp-1266.webp 1266w"
+  },
+  "/assets/research/pobtura-postop.png": {
+    "width": 548,
+    "height": 594,
+    "src": "/images/responsive/research-pobtura-postop-png-548.webp",
+    "srcSet": "/images/responsive/research-pobtura-postop-png-480.webp 480w, /images/responsive/research-pobtura-postop-png-548.webp 548w"
+  },
+  "/assets/research/pobtura-postop.webp": {
+    "width": 548,
+    "height": 594,
+    "src": "/images/responsive/research-pobtura-postop-webp-548.webp",
+    "srcSet": "/images/responsive/research-pobtura-postop-webp-480.webp 480w, /images/responsive/research-pobtura-postop-webp-548.webp 548w"
+  },
+  "/assets/research/pobtura-preop.png": {
+    "width": 1563,
+    "height": 1600,
+    "src": "/images/responsive/research-pobtura-preop-png-1440.webp",
+    "srcSet": "/images/responsive/research-pobtura-preop-png-480.webp 480w, /images/responsive/research-pobtura-preop-png-960.webp 960w, /images/responsive/research-pobtura-preop-png-1440.webp 1440w"
+  },
+  "/assets/research/pobtura-preop.webp": {
+    "width": 1563,
+    "height": 1600,
+    "src": "/images/responsive/research-pobtura-preop-webp-1440.webp",
+    "srcSet": "/images/responsive/research-pobtura-preop-webp-480.webp 480w, /images/responsive/research-pobtura-preop-webp-960.webp 960w, /images/responsive/research-pobtura-preop-webp-1440.webp 1440w"
+  },
+  "/assets/research/spark-files-overview.png": {
+    "width": 1600,
+    "height": 810,
+    "src": "/images/responsive/research-spark-files-overview-png-1440.webp",
+    "srcSet": "/images/responsive/research-spark-files-overview-png-480.webp 480w, /images/responsive/research-spark-files-overview-png-960.webp 960w, /images/responsive/research-spark-files-overview-png-1440.webp 1440w"
+  },
+  "/assets/research/spark-files-overview.webp": {
+    "width": 1600,
+    "height": 810,
+    "src": "/images/responsive/research-spark-files-overview-webp-1440.webp",
+    "srcSet": "/images/responsive/research-spark-files-overview-webp-480.webp 480w, /images/responsive/research-spark-files-overview-webp-960.webp 960w, /images/responsive/research-spark-files-overview-webp-1440.webp 1440w"
+  },
+  "/assets/research/standard-fluoride-limitation-DIYLvemV.png": {
+    "width": 378,
+    "height": 543,
+    "src": "/images/responsive/research-standard-fluoride-limitation-DIYLvemV-png-378.webp",
+    "srcSet": "/images/responsive/research-standard-fluoride-limitation-DIYLvemV-png-378.webp 378w"
+  },
+  "/assets/research/standard-fluoride-limitation-DIYLvemV.webp": {
+    "width": 378,
+    "height": 543,
+    "src": "/images/responsive/research-standard-fluoride-limitation-DIYLvemV-webp-378.webp",
+    "srcSet": "/images/responsive/research-standard-fluoride-limitation-DIYLvemV-webp-378.webp 378w"
+  },
+  "/assets/research/tac-triple-action-8eSupyWR.png": {
+    "width": 1435,
+    "height": 777,
+    "src": "/images/responsive/research-tac-triple-action-8eSupyWR-png-1435.webp",
+    "srcSet": "/images/responsive/research-tac-triple-action-8eSupyWR-png-480.webp 480w, /images/responsive/research-tac-triple-action-8eSupyWR-png-960.webp 960w, /images/responsive/research-tac-triple-action-8eSupyWR-png-1435.webp 1435w"
+  },
+  "/assets/research/tac-triple-action-8eSupyWR.webp": {
+    "width": 1435,
+    "height": 777,
+    "src": "/images/responsive/research-tac-triple-action-8eSupyWR-webp-1435.webp",
+    "srcSet": "/images/responsive/research-tac-triple-action-8eSupyWR-webp-480.webp 480w, /images/responsive/research-tac-triple-action-8eSupyWR-webp-960.webp 960w, /images/responsive/research-tac-triple-action-8eSupyWR-webp-1435.webp 1435w"
+  },
+  "/assets/research/white-spots-teeth-BQXHGZg8.png": {
+    "width": 250,
+    "height": 200,
+    "src": "/images/responsive/research-white-spots-teeth-BQXHGZg8-png-250.webp",
+    "srcSet": "/images/responsive/research-white-spots-teeth-BQXHGZg8-png-250.webp 250w"
+  },
+  "/assets/research/white-spots-teeth-BQXHGZg8.webp": {
+    "width": 250,
+    "height": 200,
+    "src": "/images/responsive/research-white-spots-teeth-BQXHGZg8-webp-250.webp",
+    "srcSet": "/images/responsive/research-white-spots-teeth-BQXHGZg8-webp-250.webp 250w"
+  },
+  "/assets/founder/founder-ajay-BGDk7WSG.png": {
+    "width": 1024,
+    "height": 1536,
+    "src": "/images/responsive/founder-founder-ajay-BGDk7WSG-png-1024.webp",
+    "srcSet": "/images/responsive/founder-founder-ajay-BGDk7WSG-png-480.webp 480w, /images/responsive/founder-founder-ajay-BGDk7WSG-png-960.webp 960w, /images/responsive/founder-founder-ajay-BGDk7WSG-png-1024.webp 1024w"
+  },
+  "/assets/founder/founder-ajay-BGDk7WSG.webp": {
+    "width": 1024,
+    "height": 1536,
+    "src": "/images/responsive/founder-founder-ajay-BGDk7WSG-webp-1024.webp",
+    "srcSet": "/images/responsive/founder-founder-ajay-BGDk7WSG-webp-480.webp 480w, /images/responsive/founder-founder-ajay-BGDk7WSG-webp-960.webp 960w, /images/responsive/founder-founder-ajay-BGDk7WSG-webp-1024.webp 1024w"
+  }
+}

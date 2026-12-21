@@ -33,7 +33,7 @@ import { products, categories, img, money } from "./data.js";
 import { CommerceHome } from './CommerceHome';
 import { ProductImage, productImageSrc } from './components/ui/product-image';
 import sourceContent from "./page-metadata.json";
-import productAssets from "./product-assets.json";
+import { pageMetadata, publicRoutes } from "./seo.js";
 
 const CheckoutPage = lazy(() => import('./CheckoutPage'));
 const ScienceGallery = lazy(() => import('./ScienceGallery'));
@@ -189,87 +189,27 @@ function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [cartOpen, menu]);
   useEffect(() => {
-    const page = sourceContent[loc.pathname];
-    const p = products.find((p) => loc.pathname === "/products/" + p.slug);
-    const orderTitle = loc.pathname.startsWith('/manage/orders/') ? 'Order details'
-      : loc.pathname.startsWith('/orders/') ? 'Track order' : null;
-    document.title =
-      (p?.name ||
-        orderTitle ||
-        (page?.title !== "404" ? page?.title : null) ||
-        {
-          "/science": "Biomaterials Science & R&D",
-          "/blogs": "Clinical Blogs & Dental Literature",
-          "/contact": "Contact",
-          "/distributor": "Request Distributor Pricing",
-          "/distributor-pricing": "Request Distributor Pricing",
-          "/distributors": "Request Distributor Pricing",
-          "/privacy": "Privacy Policy",
-          "/terms": "Terms of Service",
-          "/shipping": "Shipping & Returns",
-          "/cart": "Your selection",
-          "/checkout": "Checkout",
-          "/profile": "Profile",
-          "/account": "Profile",
-          "/orders": "My orders",
-          "/manage/orders": "Manage orders",
-        }[loc.pathname] ||
-        "Page not found") + " | SPARK-DV";
-    const description =
-      p?.desc ||
-      "Science-led pediatric and preventive dentistry. Explore SPARK-DV products, clinical resources and partnership opportunities.";
-    const meta = (key, value, attr = "name") => {
-      let el = document.querySelector("meta[" + attr + '="' + key + '"]');
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.append(el);
-      }
+    const seo = pageMetadata(loc.pathname, loc.search);
+    document.title = seo.title;
+    const meta = (key, value, attr = 'name') => {
+      let el = document.querySelector('meta[' + attr + '="' + key + '"]');
+      if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.append(el); }
       el.content = value;
     };
-    meta("description", description);
-    meta("og:title", document.title, "property");
-    meta("og:description", description, "property");
-    meta("og:url", "https://sparkdv.com" + loc.pathname, "property");
-    meta(
-      "og:image",
-      "https://sparkdv.com" +
-      (p ? productAssets[p.slug].local : "/images/logo.png"),
-      "property",
-    );
+    meta('description', seo.description);
+    meta('robots', seo.noindex ? 'noindex, follow' : 'index, follow');
+    for (const [key, value] of Object.entries({title: seo.title, description: seo.description, image: seo.image, url: seo.canonical || '', type: seo.type})) meta('og:' + key, value, 'property');
     let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.append(canonical);
-    }
-    canonical.href = "https://sparkdv.com" + loc.pathname;
-    let schema = document.querySelector("#structured-data");
-    if (!schema) {
-      schema = document.createElement("script");
-      schema.id = "structured-data";
-      schema.type = "application/ld+json";
-      document.head.append(schema);
-    }
-    schema.textContent = JSON.stringify(
-      p
-        ? {
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: p.name,
-          description: p.desc,
-          image: "https://sparkdv.com" + productAssets[p.slug].local,
-          brand: { "@type": "Brand", name: "SPARK-DV" },
-        }
-        : {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "SPARK-DV",
-          url: "https://sparkdv.com",
-          email: "sparkdv310@gmail.com",
-        },
-    );
-  }, [loc.pathname]);
+    if (seo.canonical) {
+      if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
+      canonical.href = seo.canonical;
+    } else canonical?.remove();
+    let schema = document.querySelector('#structured-data');
+    if (seo.schema) {
+      if (!schema) { schema = document.createElement('script'); schema.id = 'structured-data'; schema.type = 'application/ld+json'; document.head.append(schema); }
+      schema.textContent = JSON.stringify(seo.schema);
+    } else schema?.remove();
+  }, [loc.pathname, loc.search]);
   useEffect(() => {
     if (!cartOpen && !menu) return;
     const previous = document.activeElement;
@@ -777,7 +717,7 @@ function RoutesView({ add, cartQty, cart, update, remove, completeOrder }) {
   const location = useLocation();
   const { status, user } = useAuth();
   const path = location.pathname;
-  const detail = path.startsWith("/products/") ? path.split("/").pop() : null;
+  const detail = /^\/products\/([^/]+)$/.exec(path)?.[1] || null;
   const userId = user?.id;
   useEffect(() => {
     if (userId && detail && products.some(product => product.slug === detail)) rememberProduct(userId, detail);
@@ -790,7 +730,7 @@ function RoutesView({ add, cartQty, cart, update, remove, completeOrder }) {
     return <ProductDetail slug={detail} add={add} />;
   }
   if (path === "/science") return <SciencePage />;
-  if (path === "/blogs") return <ScienceGallery />;
+  if (path === "/blogs" || (path.startsWith("/blogs/") && publicRoutes.includes(path))) return <ScienceGallery />;
   if (path === "/dentists") return <EditorialPage path="/dentists" />;
   if (path === "/parents") return <EditorialPage path="/parents" />;
   if (path === "/school-program")

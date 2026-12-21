@@ -1,0 +1,37 @@
+[
+  {
+    "id": "antibacterial-action",
+    "title": "Antibacterial Action of Nano Silver Fluoride",
+    "summary": "NanoSilver particles (10–20nm) selectively penetrate bacterial cell walls, binding to sulfhydryl (-SH) enzymatic groups to induce irreversible cellular membrane lysis and arrest acid production.",
+    "image": "/images/blogs/blog-antibacterial-action.jpg",
+    "author": "Dr. Ajay Reddy Mareddy, BDS, MDS"
+  },
+  {
+    "id": "biofilm-disruption",
+    "title": "Understanding Biofilm Dynamics & Disruption",
+    "summary": "Dental plaque biofilm shields acid-producing microflora behind insoluble glucans. SPARK-DV's stabilized nano-complex penetrates this protective EPS matrix, preventing acidic micro-niche formation.",
+    "image": "/images/blogs/blog-biofilm-disruption.jpg",
+    "author": "Dr. Ajay Reddy Mareddy, BDS, MDS"
+  },
+  {
+    "id": "remineralization",
+    "title": "Enamel Remineralization & Nano-HA Lattice Repair",
+    "summary": "Fluoride ions and 5% nano-hydroxyapatite (nHA) work in synergistic dual-matrix harmony to deposit crystalline minerals, creating an acid-resistant fluorapatite crystalline shield.",
+    "image": "/images/blogs/blog-remineralization.jpg",
+    "author": "Dr. Ajay Reddy Mareddy, BDS, MDS"
+  },
+  {
+    "id": "bioceramic-obturation",
+    "title": "Bioactive Bioceramic Obturation in Pediatric Endodontics",
+    "summary": "Premixed injectable calcium silicate bioceramics stimulate periapical stem cell differentiation while maintaining resorption rates synchronized with primary tooth roots.",
+    "image": "/images/blogs/blog-bioceramic-obturation.jpg",
+    "author": "Dr. Ajay Reddy Mareddy, BDS, MDS"
+  },
+  {
+    "id": "safety-nonstaining",
+    "title": "Non-Staining Technology: The Science of Clean NSF",
+    "summary": "Traditional 38% Silver Diamine Fluoride (SDF) stains arrested dentin permanent jet-black, causing parental rejection. SPARK-DV's capped colloidal NSF eliminates silver oxidation.",
+    "image": "/images/blogs/blog-safety-nonstaining.jpg",
+    "author": "Dr. Ajay Reddy Mareddy, BDS, MDS"
+  }
+]

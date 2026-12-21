@@ -1,6 +1,7 @@
+import { ResponsiveImage } from './components/ui/responsive-image';
 import { BrandWordmark, brandText, rehypeBrandWordmarks } from '@/components/ui/brand-wordmark';
 import React, { useState, useMemo, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import {
   ArrowRight,
@@ -249,11 +250,13 @@ In 38% SDF, silver is present as free silver diamine ions $[\\text{Ag}(\\text{NH
 ];
 
 export default function ScienceGallery() {
-  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const setParams = (params: { article?: string }) => navigate(params.article ? `/blogs/${params.article}` : '/blogs');
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All Insights");
 
-  const selectedArticleId = params.get("article");
+  const selectedArticleId = location.pathname.split("/")[2] || new URLSearchParams(location.search).get("article");
   const selectedArticle = useMemo(
     () => ARTICLES.find((a) => a.id === selectedArticleId) || null,
     [selectedArticleId]
@@ -304,7 +307,7 @@ export default function ScienceGallery() {
               <Microscope className="size-3.5 text-[#0284c7]" />
               <BrandWordmark /> Clinical Science &amp; Editorial
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#073763]">
+            <h1 hidden={Boolean(selectedArticle)} className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#073763]">
               Blogs &amp; Dental Science
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#526174] leading-relaxed">
@@ -362,13 +365,15 @@ export default function ScienceGallery() {
       {!searchQuery && selectedCategory === "All Insights" && (
         <section className="py-12 border-b border-[#073763]/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div
-              onClick={() => setParams({ article: "antibacterial-action" })}
+            <Link
+              to="/blogs/antibacterial-action"
               className="group cursor-pointer rounded-3xl border border-[#073763]/15 bg-white overflow-hidden shadow-[0_12px_40px_rgba(7,55,99,0.06)] hover:shadow-[0_20px_50px_rgba(7,55,99,0.12)] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-0"
             >
               <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-auto overflow-hidden bg-slate-900">
-                <img
+                <ResponsiveImage
                   src="/images/blogs/blog-hero-lab.jpg"
+                  loading="eager"
+                  sizes="(max-width: 1023px) 100vw, 720px"
                   alt="SPARK-DV Dental Biomaterials Research Institute"
                   className="size-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
@@ -433,7 +438,7 @@ export default function ScienceGallery() {
                   </span>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
         </section>
       )}
@@ -454,16 +459,17 @@ export default function ScienceGallery() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredArticles.map((art) => (
-              <article
+              <Link
                 key={art.id}
-                onClick={() => setParams({ article: art.id })}
+                to={`/blogs/${art.id}`}
                 className="group cursor-pointer rounded-3xl border border-[#073763]/15 bg-white overflow-hidden shadow-[0_6px_25px_rgba(7,55,99,0.04)] hover:shadow-[0_16px_36px_rgba(7,55,99,0.1)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Article Card Image */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
-                    <img
+                    <ResponsiveImage
                       src={art.image}
+                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
                       alt={art.title}
                       loading="lazy"
                       className="size-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -504,7 +510,7 @@ export default function ScienceGallery() {
                     Read article <ArrowRight className="size-3.5" />
                   </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
 
@@ -628,7 +634,7 @@ export default function ScienceGallery() {
             <div className="p-6 sm:p-10 max-h-[82vh] overflow-y-auto space-y-8">
               {/* Hero Image */}
               <div className="rounded-2xl overflow-hidden aspect-[16/9] max-h-[420px] bg-slate-900 shadow-md">
-                <img
+                <ResponsiveImage
                   src={selectedArticle.image}
                   alt={selectedArticle.title}
                   className="size-full object-cover object-center"
@@ -726,7 +732,7 @@ export default function ScienceGallery() {
               <div className="rounded-2xl border border-[#073763]/20 bg-[#fbf9f5] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
                 <div className="flex items-center gap-4">
                   <div className="size-16 rounded-xl bg-white border border-[#ded8d4] p-1.5 shrink-0 flex items-center justify-center shadow-xs">
-                    <img
+                    <ResponsiveImage
                       src={selectedArticle.productImage}
                       alt={selectedArticle.productName}
                       className="size-full object-contain"

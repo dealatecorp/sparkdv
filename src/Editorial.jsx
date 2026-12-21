@@ -1,3 +1,4 @@
+import { ResponsiveImage } from './components/ui/responsive-image';
 import './components/editorial/editorial.css';
 import { BrandWordmark, brandText, rehypeBrandWordmarks } from '@/components/ui/brand-wordmark';
 import React from "react";
@@ -38,7 +39,7 @@ export function SourceArticle({ path, embedded = false, skipIntro = false }) {
             </a>
           ),
         img: ({ src, alt, className, width, height }) => (
-          <img
+          <ResponsiveImage
             src={src}
             alt={alt || "SPARK-DV clinical illustration"}
             className={className}
@@ -84,7 +85,7 @@ export function SourceArticle({ path, embedded = false, skipIntro = false }) {
   };
   return (
     <article className={`source-article ${embedded ? "embedded" : ""}`}>
-      {skipIntro && path === '/school-program' && <figure className="editorial-original-photo"><img src="/assets/campaigns/school-program.webp" width="690" height="460" loading="lazy" alt="Original SPARK-DV school program photograph of a dental health assessment"/><figcaption>School dental health · Original <BrandWordmark /> campaign photography.</figcaption></figure>}
+      {skipIntro && path === '/school-program' && <figure className="editorial-original-photo"><ResponsiveImage src="/assets/campaigns/school-program.webp" width="690" height="460" loading="lazy" alt="Original SPARK-DV school program photograph of a dental health assessment"/><figcaption>School dental health · Original <BrandWordmark /> campaign photography.</figcaption></figure>}
       {parts.map((part, i) => (
         <React.Fragment key={i}>
           {renderPart(part)}

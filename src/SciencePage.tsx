@@ -1,3 +1,4 @@
+import { ResponsiveImage } from './components/ui/responsive-image';
 import { BrandWordmark, brandText } from '@/components/ui/brand-wordmark';
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
@@ -389,7 +390,7 @@ export default function SciencePage() {
 
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <Link
-                      to={`/blogs?article=${cur.blogId}`}
+                      to={`/blogs/${cur.blogId}`}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#073763] text-white font-bold text-xs shadow-md hover:bg-[#052b4f] transition-all"
                       style={{ backgroundColor: "#073763", color: "#ffffff" }}
                     >
@@ -545,8 +546,9 @@ export default function SciencePage() {
             >
               <div>
                 <div className="relative aspect-video overflow-hidden bg-slate-100">
-                  <img
+                  <ResponsiveImage
                     src={art.image}
+                    sizes="(max-width: 767px) 100vw, 400px"
                     alt={art.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -577,7 +579,7 @@ export default function SciencePage() {
                   {art.author}
                 </span>
                 <Link
-                  to={`/blogs?article=${art.id}`}
+                  to={`/blogs/${art.id}`}
                   className="inline-flex items-center gap-1 text-xs font-bold text-[#073763] group-hover:text-[#ad4b09] transition-colors"
                 >
                   <span>Read Article</span>
