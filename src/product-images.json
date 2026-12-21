@@ -1,0 +1,32 @@
+{
+  "nanion-elite-pro": {
+    "width": 1024,
+    "height": 1236,
+    "src": "/images/products-optimized/nanion-elite-pro-960.webp",
+    "srcSet": "/images/products-optimized/nanion-elite-pro-480.webp 480w, /images/products-optimized/nanion-elite-pro-960.webp 960w"
+  },
+  "nanion-elite": {
+    "width": 812,
+    "height": 1218,
+    "src": "/images/products-optimized/nanion-elite-960.webp",
+    "srcSet": "/images/products-optimized/nanion-elite-480.webp 480w, /images/products-optimized/nanion-elite-960.webp 812w"
+  },
+  "nanion-lite": {
+    "width": 789,
+    "height": 1231,
+    "src": "/images/products-optimized/nanion-lite-960.webp",
+    "srcSet": "/images/products-optimized/nanion-lite-480.webp 480w, /images/products-optimized/nanion-lite-960.webp 789w"
+  },
+  "nanion-swish": {
+    "width": 572,
+    "height": 1490,
+    "src": "/images/products-optimized/nanion-swish-960.webp",
+    "srcSet": "/images/products-optimized/nanion-swish-480.webp 480w, /images/products-optimized/nanion-swish-960.webp 572w"
+  },
+  "nanion-pro-plus-gummies": {
+    "width": 703,
+    "height": 1341,
+    "src": "/images/products-optimized/nanion-pro-plus-gummies-960.webp",
+    "srcSet": "/images/products-optimized/nanion-pro-plus-gummies-480.webp 480w, /images/products-optimized/nanion-pro-plus-gummies-960.webp 703w"
+  }
+}

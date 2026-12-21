@@ -1,6 +1,7 @@
 "use client";
+import * as motion from 'motion/react-m';
 import React, {useRef,useState,useEffect} from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 
 const STAGGER = .035;

@@ -1,39 +1,17 @@
+import './components/editorial/editorial.css';
 import { BrandWordmark, brandText, rehypeBrandWordmarks } from '@/components/ui/brand-wordmark';
 import React from "react";
-import AboutPage from './AboutPage';
 import ScrollImageTunnel from './components/ui/scroll-image-tunnel';
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import content from "./source-content.json";
-import assets from "./product-assets.json";
-import { products } from "./data";
 import EditorialHeading from './components/editorial/editorial-heading';
 import protocols from "./protocols.json";
 
-export function productImageSrc(product) {
-  return product?.img
-    ? (product.img.startsWith("/") ? product.img : `/images/${product.img}`)
-    : product?.image || `/images/${product?.slug || "nanion-elite-pro"}.svg`;
-}
+export { ProductImage, productImageSrc } from './components/ui/product-image';
 
-export function ProductImage({ product, hero = false, className = "" }) {
-  const slug = product?.slug || "nanion-elite-pro";
-  return (
-    <img
-      src={productImageSrc(product)}
-      className={className}
-      loading={hero ? "eager" : "lazy"}
-      alt={`${product?.name || "SPARK-DV Product"} — original SPARK-DV product image`}
-      onError={(e) => {
-        if (!e.currentTarget.src.endsWith(".svg")) {
-          e.currentTarget.src = `/images/${slug}.svg`;
-        }
-      }}
-    />
-  );
-}
 export function SourceArticle({ path, embedded = false, skipIntro = false }) {
   const data = content[path];
   if (!data) return null;
@@ -126,7 +104,6 @@ export function SourceArticle({ path, embedded = false, skipIntro = false }) {
   );
 }
 export function EditorialPage({ path }) {
-  if (path === '/about') return <AboutPage />;
   return (
     <>
       <EditorialHeading path={path}/>
@@ -198,4 +175,3 @@ export function Partner() {
     </section>
   );
 }
-export { CommerceHome as NewHome } from './CommerceHome';

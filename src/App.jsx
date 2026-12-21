@@ -1,18 +1,10 @@
 import { BrandWordmark, brandText } from '@/components/ui/brand-wordmark';
 import TextRoll from './components/ui/text-roll';
-import CheckoutPage from './CheckoutPage';
-import ScienceGallery from './ScienceGallery';
-import SciencePage from './SciencePage';
-import ContactWithGlobe from './components/ui/contact-with-globe';
-import DistributorPage from './DistributorPage';
 import { CinematicFooter } from './components/ui/motion-footer';
-import UserProfile from './components/ui/user-profile';
-import OrdersPage from './components/orders-page';
-import MercuryLogin from './components/ui/mercury-login';
 import { useAuth } from './components/auth-provider';
 import { rememberProduct } from './lib/recent-products';
 import ClinicalChatbot from './components/ui/clinical-chatbot';
-import React, { useEffect, useMemo, useState } from "react";
+import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Dock, DockItem } from './components/ui/dock';
 import {
@@ -38,15 +30,22 @@ import {
 } from "lucide-react";
 import { products, categories, img, money } from "./data.js";
 
-import {
-  NewHome,
-  EditorialPage,
-  SourceArticle,
-  ProductImage,
-  productImageSrc,
-} from "./Editorial";
-import sourceContent from "./source-content.json";
+import { CommerceHome } from './CommerceHome';
+import { ProductImage, productImageSrc } from './components/ui/product-image';
+import sourceContent from "./page-metadata.json";
 import productAssets from "./product-assets.json";
+
+const CheckoutPage = lazy(() => import('./CheckoutPage'));
+const ScienceGallery = lazy(() => import('./ScienceGallery'));
+const SciencePage = lazy(() => import('./SciencePage'));
+const ContactWithGlobe = lazy(() => import('./components/ui/contact-with-globe'));
+const DistributorPage = lazy(() => import('./DistributorPage'));
+const UserProfile = lazy(() => import('./components/ui/user-profile'));
+const OrdersPage = lazy(() => import('./components/orders-page'));
+const MercuryLogin = lazy(() => import('./components/ui/mercury-login'));
+const AboutPage = lazy(() => import('./AboutPage'));
+const EditorialPage = lazy(() => import('./Editorial').then(module => ({ default: module.EditorialPage })));
+const SourceArticle = lazy(() => import('./Editorial').then(module => ({ default: module.SourceArticle })));
 const disclaimer =
   "Disclaimer: Products listed support oral hygiene and preventive care. Not intended to diagnose, treat, cure, or prevent any disease. Consult a qualified dental professional. For children, use under adult supervision. Keep out of reach of children. Do not swallow.";
 const protocols = [
@@ -139,12 +138,12 @@ function App() {
     setMenu(false);
   }, [loc.pathname, loc.hash]);
   useEffect(() => {
+    const heroEl = loc.pathname === '/' ? document.querySelector('.scroll-product-hero-root') : null;
+    let heroEnd = heroEl ? heroEl.offsetTop + heroEl.offsetHeight - 80 : 80;
+    const measure = () => { heroEnd = heroEl ? heroEl.offsetTop + heroEl.offsetHeight - 80 : 80; };
     const f = () => {
       if (loc.pathname === "/") {
-        const heroEl = document.querySelector(".scroll-product-hero-root");
-        const isPast = heroEl
-          ? window.scrollY > (heroEl.offsetHeight - window.innerHeight - 40)
-          : window.scrollY > 80;
+        const isPast = window.scrollY > heroEnd;
         setPastHero(isPast);
         setScrolled(isPast);
       } else {
@@ -154,7 +153,11 @@ function App() {
     };
     f();
     window.addEventListener("scroll", f, { passive: true });
-    return () => window.removeEventListener("scroll", f);
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", f);
+      window.removeEventListener('resize', measure);
+    };
   }, [loc.pathname]);
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -420,16 +423,16 @@ function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className={`site-header ${scrolled ? "compact" : ""} ${isHeroOverlay ? "hero-header-overlay" : ""}`}>
+      <header className={`site-header ${loc.pathname === '/' ? 'home-header' : ''} ${scrolled ? "compact" : ""} ${isHeroOverlay ? "hero-header-overlay" : ""}`}>
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="SPARK-DV home">
-            <img src={img("logo.svg")} alt="SPARK-DV — Innovating the Future" />
+            <img src="/images/logo-160.webp" width={80} height={80} alt="SPARK-DV — Innovating the Future" />
           </Link>
           <nav
             className={menu ? "nav open" : "nav"}
             aria-label="Main navigation"
           >
-            <div className="mobile-menu-content">
+            {menu && <div className="mobile-menu-content">
               <div className="mobile-menu-top"><span>Explore <BrandWordmark /></span><button type="button" aria-label="Close navigation" onClick={() => setMenu(false)}><X size={23} /></button></div>
               <div className="mobile-menu-links">{[
                 ['/', 'Home'],
@@ -455,7 +458,7 @@ function App() {
               ))}</div>
               <Link className="mobile-menu-cart" to="/cart" onClick={() => setMenu(false)}><ShoppingBag size={19} />Your cart <span>{qty} items</span></Link>
               <p>Dental science. Everyday care.</p>
-            </div>
+            </div>}
             <Dock>
               {[
                 ['/products', 'Products', 84],
@@ -524,7 +527,9 @@ function App() {
         </div>
       </header>
       <main id="main">
-        <RoutesView add={add} cartQty={qty} cart={cart} update={update} remove={remove} completeOrder={completeOrder} />
+        <Suspense fallback={<p className="wrap route-loading" role="status">Loading page…</p>}>
+          <RoutesView add={add} cartQty={qty} cart={cart} update={update} remove={remove} completeOrder={completeOrder} />
+        </Suspense>
       </main>
       {loc.pathname === '/checkout' ? <footer className="checkout-footer"><strong><BrandWordmark /></strong><span>Questions about your order? <Link to="/contact">Contact our team</Link></span><div><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/shipping">Shipping & returns</Link></div></footer> : <CinematicFooter />}
       <ClinicalChatbot />
@@ -777,7 +782,7 @@ function RoutesView({ add, cartQty, cart, update, remove, completeOrder }) {
   useEffect(() => {
     if (userId && detail && products.some(product => product.slug === detail)) rememberProduct(userId, detail);
   }, [detail, userId]);
-  if (path === "/") return <NewHome add={add} />;
+  if (path === "/") return <CommerceHome add={add} />;
   if (path === "/products") return <Catalog key={location.search} add={add} />;
   if (detail) {
     if (detail === "nanion-pro" || detail === "spark-files")
@@ -790,7 +795,7 @@ function RoutesView({ add, cartQty, cart, update, remove, completeOrder }) {
   if (path === "/parents") return <EditorialPage path="/parents" />;
   if (path === "/school-program")
     return <EditorialPage path="/school-program" />;
-  if (path === "/about") return <EditorialPage path="/about" />;
+  if (path === "/about") return <AboutPage />;
   if (path === "/contact") return <Contact />;
   if (path === "/distributor" || path === "/distributor-pricing" || path === "/distributors")
     return <DistributorPage />;
@@ -835,11 +840,11 @@ function SectionHead({ number, label, title, copy, link, linkText }) {
     </div>
   );
 }
-function ProductCard({ product: p, add, compact = false }) {
+function ProductCard({ product: p, add, compact = false, priority = false }) {
   return (
     <article className={`product-card reveal ${compact ? "compact-card" : ""}`} data-product-slug={p.slug}>
       <Link to={`/products/${p.slug}`} className="product-photo">
-        <ProductImage product={p} hero />
+        <ProductImage product={p} hero={priority} />
         {p.coming && <span className="status-label">Coming soon</span>}
         {p.professional && <span className="pro-label">Professional</span>}
         <span className="photo-arrow">
@@ -968,7 +973,7 @@ function Catalog({ add }) {
             {priceFilterActive && <button onClick={() => { setPriceMin(minCatalogPrice); setPriceMax(maxCatalogPrice) }}>₹{priceMin.toLocaleString("en-IN")} – ₹{priceMax.toLocaleString("en-IN")}<X size={13} /></button>}
             <button className="clear-filter" onClick={clearFilters}>Clear all</button>
           </div>}
-          {filtered.length ? <div className="product-grid commerce-product-grid">{filtered.map(p => <ProductCard key={p.slug} product={p} add={add} />)}</div> : <div className="no-results"><Search size={28} /><h2>No products found</h2><p>Try a different name or remove a filter.</p><button className="button button-outline" onClick={clearFilters}>Clear all filters</button></div>}
+          {filtered.length ? <div className="product-grid commerce-product-grid">{filtered.map((p, index) => <ProductCard key={p.slug} product={p} add={add} priority={index < 2} />)}</div> : <div className="no-results"><Search size={28} /><h2>No products found</h2><p>Try a different name or remove a filter.</p><button className="button button-outline" onClick={clearFilters}>Clear all filters</button></div>}
         </div>
       </div>
     </section>

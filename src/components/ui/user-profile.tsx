@@ -6,7 +6,7 @@ import { useAuth } from '../auth-provider';
 import type { AccountUser } from '../../lib/auth';
 import { readRecentProducts } from '../../lib/recent-products';
 import { img, money, products } from '../../data';
-import { ProductImage } from '../../Editorial';
+import { ProductImage } from './product-image';
 import './user-profile.css';
 
 const featuredSlugs = ['nanion-lite', 'nanion-elite-pro', 'nanion-swish'];

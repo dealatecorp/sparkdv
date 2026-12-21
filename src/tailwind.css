@@ -1,9 +1,6 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-@source "./components";
-@source "./components/ui";
-@source "./components/home";
+@import "tailwindcss/utilities.css" layer(utilities) source("./");
 
 @theme {
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

@@ -1349,3 +1349,7 @@ button, a, input, select, summary { accent-color: var(--shop-accent); }
     gap: 10px;
   }
 }
+
+.home-lower-content:empty { min-height: 900px; }
+@media (max-width: 767px) { .home-lower-content:empty { min-height: 1500px; } }
+.route-loading { min-height: 55svh; padding-block: 48px; }

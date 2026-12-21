@@ -1,18 +1,39 @@
 import { BrandWordmark } from '@/components/ui/brand-wordmark';
-import React from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import ScrollProductHero from './components/ui/scroll-product-hero';
-import { HomeHypeSections } from './components/home/HomeHypeSections';
+const HomeHypeSections = lazy(() => import('./components/home/HomeHypeSections').then(module => ({ default: module.HomeHypeSections })));
 
 export function CommerceHome({ add }) {
+  const lowerContent = useRef(null);
+  const [showLowerContent, setShowLowerContent] = useState(false);
+
+  useEffect(() => {
+    const target = lowerContent.current;
+    if (!target) return;
+    if (!('IntersectionObserver' in window)) {
+      setShowLowerContent(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio <= 0) return;
+      setShowLowerContent(true);
+      observer.disconnect();
+    }, { threshold: .01 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="commerce-home">
       {/* Scroll-driven centerpiece hero section */}
       <ScrollProductHero />
 
       {/* High-status company leadership, 21st.dev / Inspira UI bento grid, dual portals, and flagships */}
-      <HomeHypeSections add={add} />
+      <div ref={lowerContent} className="home-lower-content">
+        {showLowerContent && <Suspense fallback={null}><HomeHypeSections add={add} /></Suspense>}
+      </div>
 
       {/* Editorial and scientific research band */}
       <section className="shop-science-band" id="home-content">

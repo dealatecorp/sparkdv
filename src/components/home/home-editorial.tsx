@@ -1,3 +1,4 @@
+import './home-editorial.css';
 import { BrandWordmark, brandText } from '@/components/ui/brand-wordmark';
 import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router-dom';

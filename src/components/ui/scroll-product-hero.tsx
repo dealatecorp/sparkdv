@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useReducedMotion } from 'motion/react';
+import images from '../../product-images.json';
 
 export interface ScrollProductHeroProps {
   onSlideChange?: (index: number) => void;
@@ -102,6 +104,11 @@ export default function ScrollProductHero({
   className = "",
 }: ScrollProductHeroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const [firstImageReady, setFirstImageReady] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [visible, setVisible] = useState(true);
+  const transitionTimer = useRef<ReturnType<typeof setTimeout>>();
   const [activeSlide, setActiveSlide] = useState<number>(0);
   const [prevSlide, setPrevSlide] = useState<number | null>(null);
   const [direction, setDirection] = useState<"next" | "prev">("next");
@@ -129,22 +136,24 @@ export default function ScrollProductHero({
 
       setDirection(determinedDir);
       setPrevSlide(activeSlide);
-      setIsTransitioning(true);
+      setIsTransitioning(!reduced);
 
       // Trigger background cross-fade
       setBgNext(ALL_HERO_SLIDES[targetIndex].bgGradient);
-      setBgFadeActive(true);
+      setBgFadeActive(!reduced);
+      if (reduced) setBgCurrent(ALL_HERO_SLIDES[targetIndex].bgGradient);
 
       setActiveSlide(targetIndex);
       onSlideChange?.(targetIndex);
+      if (reduced) return;
 
-      setTimeout(() => {
+      transitionTimer.current = setTimeout(() => {
         setIsTransitioning(false);
         setBgCurrent(ALL_HERO_SLIDES[targetIndex].bgGradient);
         setBgFadeActive(false);
       }, 760);
     },
-    [activeSlide, isTransitioning, onSlideChange]
+    [activeSlide, isTransitioning, onSlideChange, reduced]
   );
 
   const goToNext = useCallback(() => {
@@ -159,14 +168,36 @@ export default function ScrollProductHero({
 
   // Automatic horizontal advance from right to left every 3200ms
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || reduced || !playing || !visible || !firstImageReady) return;
 
     const timer = setInterval(() => {
       goToNext();
     }, 3200);
 
     return () => clearInterval(timer);
-  }, [isPaused, goToNext]);
+  }, [isPaused, goToNext, reduced, playing, visible, firstImageReady]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      clearTimeout(transitionTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!firstImageReady || !visible) return;
+    const next = ALL_HERO_SLIDES[(activeSlide + 1) % totalSlides];
+    const optimized = images[next.slug as keyof typeof images];
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.srcset = optimized.srcSet;
+    image.sizes = '(max-width: 768px) 54vw, 540px';
+    image.src = optimized.src;
+  }, [activeSlide, totalSlides, firstImageReady, visible]);
 
   // Pause when browser tab is inactive to preserve battery & animations
   useEffect(() => {
@@ -216,14 +247,15 @@ export default function ScrollProductHero({
       document.querySelector(".commerce-home > *:nth-child(2)");
 
     if (nextEl) {
-      nextEl.scrollIntoView({ behavior: "smooth" });
+      nextEl.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
     } else {
-      window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+      window.scrollTo({ top: window.innerHeight, behavior: reduced ? "instant" : "smooth" });
     }
   };
 
   // Header overlay notification
   useEffect(() => {
+    if (!onHeaderOverlayChange) return;
     const handleScrollOverlay = () => {
       if (!rootRef.current) return;
       const rect = rootRef.current.getBoundingClientRect();
@@ -351,10 +383,17 @@ export default function ScrollProductHero({
                     tabIndex={isActive ? 0 : -1}
                   >
                     <img
-                      src={slide.image}
+                      src={images[slide.slug as keyof typeof images].src}
+                      srcSet={images[slide.slug as keyof typeof images].srcSet}
+                      sizes="(max-width: 768px) 54vw, 540px"
+                      width={images[slide.slug as keyof typeof images].width}
+                      height={images[slide.slug as keyof typeof images].height}
                       alt={slide.alt}
                       className={`scroll-hero-product-img ${slide.imgClass || ""}`}
-                      loading={i < 3 ? "eager" : "lazy"}
+                      loading="eager"
+                      fetchPriority={i === 0 ? 'high' : 'auto'}
+                      decoding="async"
+                      onLoad={() => setFirstImageReady(true)}
                       draggable={false}
                     />
                   </Link>
@@ -387,6 +426,12 @@ export default function ScrollProductHero({
 
           {/* Slide Indicator Bar & Counter at the bottom */}
           <div className="scroll-hero-indicator-container">
+            {!reduced && <button
+              type="button"
+              className="scroll-hero-playback"
+              aria-label={playing ? 'Pause product slideshow' : 'Play product slideshow'}
+              onClick={() => setPlaying(value => !value)}
+            >{playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}</button>}
             <div
               className="scroll-hero-indicators"
               role="group"

@@ -1,7 +1,8 @@
+import './components/ui/checkout-contact.css';
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
-import { ProductImage } from './Editorial';
+import { ProductImage } from './components/ui/product-image';
 import { money } from './data';
 import { useAuth } from './components/auth-provider';
 import { orderRequest, whatsappOrderDraft } from './lib/orders';
