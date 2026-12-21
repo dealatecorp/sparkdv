@@ -488,6 +488,16 @@ function DualPortalsSection() {
 function FlagshipSpotlight({ add }: HomeHypeProps) {
   const flagships = [
     {
+      slug: "nanosilver-pro",
+      name: "Nanion Nanosilver Fluoride",
+      category: "Prevention",
+      badge: "Professional application",
+      price: 4600,
+      image: "/assets/products/nanosilver-pro/nanion-kit-480.webp",
+      desc: "Nanosilver fluoride in a 6 mL dropper bottle for professional use.",
+      tag: "6 mL",
+    },
+    {
       slug: "nanion-elite-pro",
       name: "Nanion Elite Pro",
       category: "Prevention",
@@ -552,7 +562,7 @@ function FlagshipSpotlight({ add }: HomeHypeProps) {
               The Breakthrough Lineup
             </h2>
             <p className="mt-2 text-base text-[#526174]">
-              Explore the four most celebrated products transforming clinical chairsides and daily home routines.
+              Explore products for professional and at-home dental care.
             </p>
           </div>
           <Link

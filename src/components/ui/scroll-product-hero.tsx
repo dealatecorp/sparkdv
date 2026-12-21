@@ -27,6 +27,20 @@ export interface HeroSlide {
 
 export const ALL_HERO_SLIDES: HeroSlide[] = [
   {
+    id: "nanosilver-pro",
+    slug: "nanosilver-pro",
+    name: "Nanion Nanosilver Fluoride",
+    category: "Prevention",
+    textLeft: "NANION",
+    textRight: "NSF",
+    price: 4600,
+    image: "/assets/products/nanosilver-pro/nanion-kit-960.webp",
+    alt: "Nanion Nanosilver Fluoride 6 mL bottle and professional application carton",
+    bgGradient: "radial-gradient(ellipse 80% 65% at 50% 46%, #9db5c9 0%, #728fa8 42%, #526f8a 100%)",
+    textColor: "rgba(18, 43, 71, 0.32)",
+    imgClass: "hero-img-wide",
+  },
+  {
     id: "nanion-elite-pro",
     slug: "nanion-elite-pro",
     name: "Nanion Elite Pro",

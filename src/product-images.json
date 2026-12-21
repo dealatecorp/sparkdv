@@ -66,10 +66,10 @@
     "srcSet": "/images/products-optimized/tac-480.webp 480w, /images/products-optimized/tac-960.webp 960w"
   },
   "nanosilver-pro": {
-    "width": 1651,
-    "height": 1485,
-    "src": "/images/products-optimized/nanosilver-pro-960.webp",
-    "srcSet": "/images/products-optimized/nanosilver-pro-480.webp 480w, /images/products-optimized/nanosilver-pro-960.webp 960w"
+    "width": 960,
+    "height": 640,
+    "src": "/assets/products/nanosilver-pro/nanion-kit-960.webp",
+    "srcSet": "/assets/products/nanosilver-pro/nanion-kit-480.webp 480w, /assets/products/nanosilver-pro/nanion-kit-960.webp 960w"
   },
   "3d-flxpost": {
     "width": 1965,

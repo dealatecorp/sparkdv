@@ -100,7 +100,8 @@ try {
   await mobile.setViewportSize({ width: 390, height: 844 });
   await mobile.goto(origin, { waitUntil: 'networkidle' });
   const controls = mobile.getByRole('button', { name: /^Slide \d of/ });
-  assert.equal(await controls.count(), 5);
+  assert.equal(await controls.count(), 6);
+  assert.match(await controls.first().getAttribute('aria-label'), /Nanion Nanosilver Fluoride/);
   for (const control of await controls.all()) {
     const rect = await control.boundingBox();
     assert(rect.width >= 44 && rect.height >= 44, 'Carousel control is too small');

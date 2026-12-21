@@ -90,11 +90,11 @@
     "sharedSource": null
   },
   "nanosilver-pro": {
-    "name": "Nano Silver Pro",
-    "local": "/assets/products/nanosilver-pro/product.webp",
-    "width": 1651,
-    "height": 1485,
-    "source": "Existing original asset: nanosilver-pro.png",
+    "name": "Nanion Nanosilver Fluoride",
+    "local": "/assets/products/nanosilver-pro/nanion-kit-960.webp",
+    "width": 960,
+    "height": 640,
+    "source": "Packshot generated from the supplied Nanion 6 mL kit video.",
     "page": "https://sparkdv.com/products/nanosilver-pro",
     "sharedSource": null
   },
