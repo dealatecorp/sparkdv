@@ -1,3 +1,5 @@
+import { onCLS, onINP, onLCP } from 'web-vitals';
+
 const measurementId = 'G-X0896E49L1';
 const containerId = 'GTM-NVWBQK8V';
 const enabled = () => ['sparkdv.com', 'www.sparkdv.com'].includes(location.hostname);
@@ -40,15 +42,13 @@ export function startMeasurement() {
   if (document.readyState === 'complete') afterLoad();
   else window.addEventListener('load', afterLoad, { once: true });
 
-  import('web-vitals').then(({ onCLS, onINP, onLCP }) => {
-    const initialPage = location.pathname === '/' ? 'home' : 'other';
-    const viewport = matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop';
-    function report({ name, value, id, rating }) {
-      recordEvent('web_vital', { metric_name: name, metric_value: value, metric_id: id,
-        metric_rating: rating, viewport, page_group: initialPage });
-    }
-    onCLS(report);
-    onINP(report);
-    onLCP(report);
-  });
+  const initialPage = location.pathname === '/' ? 'home' : 'other';
+  const viewport = matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop';
+  function report({ name, value, id, rating }) {
+    recordEvent('web_vital', { metric_name: name, metric_value: value, metric_id: id,
+      metric_rating: rating, viewport, page_group: initialPage });
+  }
+  onCLS(report);
+  onINP(report);
+  onLCP(report);
 }

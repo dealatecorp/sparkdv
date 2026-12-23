@@ -1,0 +1,11 @@
+.text-roll-layer > span {
+  display: inline-block;
+  white-space: pre;
+}
+.text-roll-bottom > span { transform: translateY(100%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-roll-layer > span { transition: transform .3s ease-in-out; }
+  a:is(:hover, :active, :focus-visible) .text-roll-layer > span { transform: translateY(-100%); }
+  a:is(:hover, :active, :focus-visible) .text-roll-bottom > span { transform: translateY(0); }
+}

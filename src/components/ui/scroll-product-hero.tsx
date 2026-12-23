@@ -212,8 +212,8 @@ export default function ScrollProductHero({
     const optimized = images[next.slug as keyof typeof images];
     const image = new Image();
     image.fetchPriority = 'low';
-    image.srcset = optimized.srcSet;
     image.sizes = '(max-width: 768px) 54vw, 540px';
+    image.srcset = optimized.srcSet;
     image.src = optimized.src;
   }, [activeSlide, totalSlides, firstImageReady, visible, reduced, playing, isPaused]);
 

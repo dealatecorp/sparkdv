@@ -619,8 +619,7 @@
 }
 
 .site-header.hero-header-overlay .text-dock-item > a,
-.site-header.hero-header-overlay .dock-item a,
-.site-header.hero-header-overlay .nav a {
+.site-header.hero-header-overlay .dock-item a {
   color: rgba(255, 255, 255, 0.95);
 }
 
