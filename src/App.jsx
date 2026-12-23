@@ -8,31 +8,21 @@ import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Dock, DockItem } from './components/ui/dock';
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Menu,
   Minus,
   Plus,
-  Search,
-  SlidersHorizontal,
   ShoppingBag,
-  ShieldCheck,
-  Sparkles,
-  Stethoscope,
   User,
   X,
 } from "lucide-react";
-import { products, categories, img, money } from "./data.js";
+import { products, img, money } from "./data.js";
 
 import { CommerceHome } from './CommerceHome';
 import { ProductImage, productImageSrc } from './components/ui/product-image';
-import { PageHero, NotFound } from './components/page-frames';
 import { pageMetadata, publicRoutes } from "./seo.js";
 
 const CheckoutPage = lazy(() => import('./CheckoutPage'));
@@ -48,59 +38,9 @@ const EditorialPage = lazy(() => import('./Editorial').then(module => ({ default
 const Catalog = lazy(() => import('./Catalog').then(module => ({ default: module.Catalog })));
 const ProductFamilyDetail = lazy(() => import('./Catalog').then(module => ({ default: module.ProductFamilyDetail })));
 const ProductDetail = lazy(() => import('./Catalog').then(module => ({ default: module.ProductDetail })));
-const disclaimer =
-  "Disclaimer: Products listed support oral hygiene and preventive care. Not intended to diagnose, treat, cure, or prevent any disease. Consult a qualified dental professional. For children, use under adult supervision. Keep out of reach of children. Do not swallow.";
-const protocols = [
-  "NSF Toothpaste Usage — Nanion Lite (2%) & Nanion Elite (3%), chairside + home-use",
-  "White Spot Protocol — clinical management of early demineralization",
-  "Orthodontic Protocol — preventive protocol for fixed appliance patients",
-  "Biocem Mixing & Placement — fold-and-press technique",
-  "MARC Crown Prep & Cementation — conservative pediatric crown workflow",
-  "P-Obtura Bio-Activ Obturation — pediatric endodontic handling protocol",
-];
-const faqs = [
-  [
-    "Is NanoSilver Fluoride safe for children?",
-    "Our products are formulated with pediatric safety in mind. Nanion Lite is designed for ages 6+ with adult supervision. Always follow recommended usage and consult your dentist.",
-  ],
-  [
-    "Will it stain my child’s teeth?",
-    "Our formulations are designed to be non-staining compared to in-office SDF treatments. Individual results may vary.",
-  ],
-  [
-    "What if my child swallows the toothpaste?",
-    "Use only a pea-sized amount. Spit out after brushing. If a small amount is accidentally swallowed, it is generally not harmful, but consult your dentist if concerned.",
-  ],
-  [
-    "At what age can my child start using Nanion products?",
-    "Nanion Lite is recommended for ages 6 and above with adult supervision. For younger children, consult your pediatric dentist for personalized guidance.",
-  ],
-  [
-    "Can it help with sensitivity?",
-    "Our formulations include ingredients that support enamel health, which may help with sensitivity. Consult your dentist for persistent sensitivity issues.",
-  ],
-  [
-    "Is Nanion Swish safe for children?",
-    "Nanion Swish can be used by children who can reliably spit (typically 6+). Always supervise and ensure the child does not swallow the rinse.",
-  ],
-];
-const scienceSteps = [
-  [
-    "01",
-    "Antibacterial Action",
-    "NanoSilver particles (10–20nm) disrupt bacterial cell membranes through multiple mechanisms, reducing acid-producing bacteria.",
-  ],
-  [
-    "02",
-    "Biofilm Disruption",
-    "Nano-sized particles penetrate the extracellular matrix of dental biofilm, disrupting its protective structure and allowing better access to the tooth surface.",
-  ],
-  [
-    "03",
-    "Remineralization Support",
-    "Fluoride ions and nano-hydroxyapatite work synergistically to deposit minerals into demineralized enamel. nHA provides a calcium and phosphate reservoir.",
-  ],
-];
+const Policy = lazy(() => import('./SecondaryPages').then(module => ({ default: module.Policy })));
+const CartPage = lazy(() => import('./SecondaryPages').then(module => ({ default: module.CartPage })));
+const NotFound = lazy(() => import('./SecondaryPages').then(module => ({ default: module.NotFound })));
 
 function App() {
   const navigate = useNavigate();
@@ -770,169 +710,4 @@ function Contact() {
   return <ContactWithGlobe key={search} search={search} />;
 }
 
-function EnquiryForm({ defaultType, defaultProduct = 'General enquiry' }) {
-  const [done, setDone] = useState(false),
-    [error, setError] = useState("");
-  const [type, setType] = useState(
-    defaultType ||
-    new URLSearchParams(location.search).get("type") ||
-    "Clinical enquiry",
-  );
-  useEffect(() => {
-    if (defaultType) setType(defaultType);
-  }, [defaultType]);
-  return (
-    <form
-      className="enquiry-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setError("");
-        try {
-          const data = new FormData(e.currentTarget);
-          const body = [...data].map(([k, v]) => k + ": " + v).join("\n");
-          window.location.href =
-            "mailto:sparkdv310@gmail.com?subject=" +
-            encodeURIComponent(type) +
-            "&body=" +
-            encodeURIComponent(body);
-          setDone(true);
-        } catch {
-          setError(
-            "Unable to open your email app. Please email sparkdv310@gmail.com directly.",
-          );
-        }
-      }}
-    >
-      <h3>Let’s start a conversation.</h3>
-      <p>Complete your details to prepare an email to our team.</p>
-      <label>
-        Enquiry type
-        <select
-          name="Enquiry"
-          value={type}
-          onChange={(e) => setType(e.target.value)}
-        >
-          {[
-            "Distributor enquiry",
-            "Clinical enquiry",
-            "Sample request",
-            "Professional pricing",
-            "Demo request",
-            "School program",
-            "General contact",
-          ].map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-      </label>
-      <div className="form-row">
-        <label>
-          Name *<input name="Name" required autoComplete="name" />
-        </label>
-        <label>
-          Company / clinic
-          <input name="Organization" autoComplete="organization" />
-        </label>
-      </div>
-      <div className="form-row">
-        <label>
-          Email *
-          <input name="Email" required type="email" autoComplete="email" />
-        </label>
-        <label>
-          Phone
-          <input name="Phone" type="tel" autoComplete="tel" />
-        </label>
-      </div>
-      <label>
-        City, State *
-        <input name="Location" required autoComplete="address-level2" />
-      </label>
-      <label>
-        Product
-        <select name="Product" defaultValue={defaultProduct}>
-          <option>General enquiry</option>
-          {products.map((p) => (
-            <option key={p.slug}>{p.name}</option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Message *<textarea name="Message" rows="4" required />
-      </label>
-      <label className="consent">
-        <input name="Contact consent" type="checkbox" required value="Yes" />I
-        agree to be contacted about this enquiry.
-      </label>
-      <button className="button button-dark" type="submit">
-        Prepare email <ArrowUpRight size={17} />
-      </button>
-      <small>
-        Your email app opens for you to review and send. No enquiry is submitted
-        by this website.
-      </small>
-      {done && (
-        <p role="status">
-          Your email draft is ready to open. Send it from your email app. If it
-          did not open, contact{" "}
-          <a href="mailto:sparkdv310@gmail.com">sparkdv310@gmail.com</a>.
-        </p>
-      )}
-      {error && <p role="alert">{error}</p>}
-    </form>
-  );
-}
-
-function Policy({ path }) {
-  const data = {
-    "/privacy": [
-      "Privacy Policy",
-      "Contact our team for current privacy information.",
-    ],
-    "/terms": [
-      "Terms of Service",
-      "Terms of Service for the SPARK-DV website.",
-    ],
-    "/shipping": ["Shipping & Returns", "Shipping and returns information."],
-  }[path],
-    isUnavailable = true;
-  return (
-    <>
-      <PageHero
-        eyebrow="INFORMATION"
-        title={
-          <>
-            {data[0].split(" ")[0]}
-            <br />
-            <em>{data[0].split(" ").slice(1).join(" ")}</em>
-          </>
-        }
-        copy={data[1]}
-      />
-      <section className="section wrap policy-body">
-        <p className="policy-alert">
-          {brandText(isUnavailable
-            ? "This policy is not currently available online. Please contact SPARK-DV for current information before placing an order or sharing personal information."
-            : "Full current source text was not accessible during inspection. Approved policy copy is needed before publication.")}
-        </p>
-        <h2>{data[0]}</h2>
-        <p>For current information, contact <BrandWordmark /> directly.</p>
-        <p>
-          <a className="text-link" href="mailto:sparkdv310@gmail.com">
-            Contact <BrandWordmark /> <ArrowUpRight size={15} />
-          </a>
-        </p>
-      </section>
-    </>
-  );
-}
-function orderEnquiryHref(cart) {
-  const lines = cart.map(item => `${item.name} × ${item.qty}`);
-  const body = ["Hello SPARK-DV team,", "Please confirm current pricing and availability for:", ...lines, "", "Please share shipping and order details."];
-  return 'mailto:sparkdv310@gmail.com?subject=' + encodeURIComponent('SPARK-DV product enquiry') + '&body=' + encodeURIComponent(body.join('\n'));
-}
-function CartPage({ cart, update, remove }) {
-  const subtotal = cart.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
-  return <section className="order-page wrap"><p className="shop-hero-context"><BrandWordmark /> / YOUR SELECTION</p><h1>Your cart.</h1>{cart.length ? <><div className="order-items">{cart.map(item => <article key={item.slug}><Link to={`/products/${item.slug}`}><ProductImage product={item} /></Link><div><h2>{item.name}</h2><p>{money(item.price)}</p><div className="quantity"><button onClick={() => update(item.slug, -1)} aria-label={`Decrease ${item.name} quantity`}><Minus size={16} /></button><span aria-live="polite">{item.qty}</span><button onClick={() => update(item.slug, 1)} aria-label={`Increase ${item.name} quantity`}><Plus size={16} /></button><button onClick={() => remove(item.slug)} aria-label={`Remove ${item.name}`}><X size={16} /></button></div></div></article>)}</div><div className="cart-summary"><h2>Subtotal <strong>{money(subtotal)}</strong></h2><p>This is an enquiry selection. The team will confirm current pricing, availability, shipping and order details.</p><Link className="button button-dark" to="/checkout">Continue to checkout <ArrowUpRight size={17} /></Link></div></> : <div className="cart-empty"><p>Your selection is empty.</p><Link className="button button-dark" to="/products">Shop products <ArrowRight size={17} /></Link></div>}</section>;
-}
 export default App;

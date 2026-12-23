@@ -18,7 +18,6 @@ await build({
       import { renderToPipeableStream } from 'react-dom/server';
       import { StaticRouter } from 'react-router-dom/server.js';
       import { PassThrough } from 'node:stream';
-      import { LazyMotion, domAnimation } from 'motion/react';
       import { AuthProvider } from './src/components/auth-provider';
       import App from './src/App.jsx';
       export { pageMetadata, publicRoutes, privateRoutes, siteOrigin } from './src/seo.js';
@@ -32,7 +31,7 @@ await build({
           stream.on('end', () => { clearTimeout(timer); resolve(html); });
           stream.on('error', error => { clearTimeout(timer); reject(error); });
           const result = renderToPipeableStream(
-            <StaticRouter location={url}><LazyMotion features={domAnimation}><AuthProvider><App /></AuthProvider></LazyMotion></StaticRouter>,
+            <StaticRouter location={url}><AuthProvider><App /></AuthProvider></StaticRouter>,
             { onAllReady() { result.pipe(stream); }, onError(error) { clearTimeout(timer); reject(error); } }
           );
         });
@@ -67,6 +66,9 @@ const pageChunks = route => route.startsWith('/blogs') ? ['src/ScienceGallery.ts
   : route === '/distributor' ? ['src/DistributorPage.tsx']
   : route === '/login' ? ['src/components/ui/mercury-login.tsx']
   : route === '/checkout' ? ['src/CheckoutPage.jsx']
+  : ['/account', '/profile'].includes(route) ? ['src/components/ui/user-profile.tsx']
+  : route === '/orders' ? ['src/components/orders-page.tsx']
+  : ['/cart', '/privacy', '/terms', '/shipping', '/404'].includes(route) ? ['src/SecondaryPages.jsx']
   : route.startsWith('/products/') || ['/dentists', '/parents', '/school-program'].includes(route) ? ['src/Editorial.jsx'] : [];
 function routeStyles(route) {
   const css = new Set(); const visited = new Set();

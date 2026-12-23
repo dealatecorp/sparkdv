@@ -1,45 +1,107 @@
 'use client';
 
-// Adapted from the supplied dock: proximity-driven spring magnification,
-// with natural navigation controls and widths sized for text rather than icons.
-import * as motion from 'motion/react-m';
-import {createContext, useContext, useRef, type ReactNode} from 'react';
-import { useMotionValue, useSpring, useTransform, useReducedMotion, type MotionValue, type SpringOptions} from 'motion/react';
-import {cn} from '@/lib/utils';
+// Lightweight proximity-driven dock magnification without pulling motion/react into the initial bundle.
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-type DockContextValue = {mouseX: MotionValue<number>; distance: number; magnification: number; spring: SpringOptions; reduced: boolean};
+type DockContextValue = {
+  registerItem: (el: HTMLDivElement | null) => () => void;
+  reduced: boolean;
+};
+
 const DockContext = createContext<DockContextValue | null>(null);
-const DEFAULT_SPRING = {mass:0.1,stiffness:150,damping:12};
+const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
-export function Dock({children,className,distance=150,magnification=1.16,spring=DEFAULT_SPRING}: {
-  children:ReactNode;className?:string;distance?:number;magnification?:number;spring?:SpringOptions;
+export function Dock({ children, className, distance = 150, magnification = 1.16 }: {
+  children: ReactNode;
+  className?: string;
+  distance?: number;
+  magnification?: number;
+  spring?: unknown;
 }) {
-  const mouseX=useMotionValue(Infinity);
-  const reduced=!!useReducedMotion();
-  return <DockContext.Provider value={{mouseX,distance,magnification,spring,reduced}}>
-    <motion.div className={cn('text-dock',className)}
-      onPointerMove={e=>{if(e.pointerType==='mouse'&&!reduced)mouseX.set(e.clientX)}}
-      onPointerLeave={()=>mouseX.set(Infinity)}>
-      {children}
-    </motion.div>
-  </DockContext.Provider>;
+  const itemsRef = useRef<Set<HTMLDivElement>>(new Set());
+  const rafRef = useRef<number | null>(null);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const registerItem = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return () => {};
+    itemsRef.current.add(el);
+    return () => {
+      itemsRef.current.delete(el);
+    };
+  }, []);
+
+  const resetAll = useCallback(() => {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    for (const el of itemsRef.current) {
+      el.style.transform = 'translateY(0px) scale(1)';
+    }
+  }, []);
+
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || reduced) return;
+    const clientX = e.clientX;
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      for (const el of itemsRef.current) {
+        const rect = el.getBoundingClientRect();
+        const amount = Math.max(0, 1 - Math.abs(clientX - rect.left - rect.width / 2) / distance);
+        const scale = 1 + (magnification - 1) * amount;
+        const y = -4 * amount;
+        el.style.transform = `translateY(${y.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+      }
+    });
+  }, [distance, magnification, reduced]);
+
+  return (
+    <DockContext.Provider value={{ registerItem, reduced }}>
+      <div
+        className={cx('text-dock', className)}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetAll}
+      >
+        {children}
+      </div>
+    </DockContext.Provider>
+  );
 }
 
-export function DockItem({children,className,baseWidth=90}: {children:ReactNode;className?:string;baseWidth?:number}) {
-  const context=useContext(DockContext);
-  if(!context)throw new Error('DockItem must be inside Dock');
-  const {mouseX,distance,magnification,spring,reduced}=context;
-  const ref=useRef<HTMLDivElement>(null);
-  const focus=useMotionValue(0);
-  const proximity=useTransform(mouseX,x=>{
-    const rect=ref.current?.getBoundingClientRect();
-    return rect ? Math.max(0,1-Math.abs(x-rect.x-rect.width/2)/distance) : 0;
-  });
-  const amount=useTransform(()=>reduced ? 0 : Math.max(proximity.get(),focus.get()));
-  const targetScale=useTransform(amount,[0,1],[1,magnification]);
-  const targetY=useTransform(amount,[0,1],[0,-4]);
-  const scale=useSpring(targetScale,spring),y=useSpring(targetY,spring);
-  return <motion.div ref={ref} className={cn('text-dock-item',className)} style={{width:baseWidth,y,scale,fontSize:14}}
-    onFocus={e=>{if(e.target.matches(':focus-visible'))focus.set(1)}}
-    onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))focus.set(0)}}>{children}</motion.div>;
+export function DockItem({ children, className, baseWidth = 90 }: { children: ReactNode; className?: string; baseWidth?: number }) {
+  const context = useContext(DockContext);
+  if (!context) throw new Error('DockItem must be inside Dock');
+  const { registerItem, reduced } = context;
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => registerItem(ref.current), [registerItem]);
+
+  return (
+    <div
+      ref={ref}
+      className={cx('text-dock-item', className)}
+      style={{
+        width: baseWidth,
+        fontSize: 14,
+        transition: reduced ? undefined : 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
+      onFocus={e => {
+        if (!reduced && e.target.matches(':focus-visible') && ref.current) {
+          ref.current.style.transform = 'translateY(-4px) scale(1.16)';
+        }
+      }}
+      onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget) && ref.current) {
+          ref.current.style.transform = 'translateY(0px) scale(1)';
+        }
+      }}
+    >
+      {children}
+    </div>
+  );
 }

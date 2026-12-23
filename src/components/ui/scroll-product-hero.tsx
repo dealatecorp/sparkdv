@@ -1,8 +1,19 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useReducedMotion } from 'motion/react';
 import images from '../../product-images.json';
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return reduced;
+}
 
 export interface ScrollProductHeroProps {
   onSlideChange?: (index: number) => void;
@@ -118,7 +129,7 @@ export default function ScrollProductHero({
   className = "",
 }: ScrollProductHeroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const [firstImageReady, setFirstImageReady] = useState(false);
   useEffect(() => {
     const image = rootRef.current?.querySelector<HTMLImageElement>('.scroll-hero-product-img');

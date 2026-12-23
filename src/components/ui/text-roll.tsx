@@ -1,5 +1,4 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
 import './text-roll.css';
 
 export default function TextRoll({ children, className, center = false }: {
@@ -7,7 +6,7 @@ export default function TextRoll({ children, className, center = false }: {
   className?: string;
   center?: boolean;
 }) {
-  return <span className={cn('text-roll', className)}>
+  return <span className={['text-roll', className].filter(Boolean).join(' ')}>
     <span className="sr-only">{children}</span>
     {[false, true].map(bottom => (
       <span key={String(bottom)} aria-hidden="true" className={bottom ? 'text-roll-layer text-roll-bottom' : 'text-roll-layer'}>

@@ -1,4 +1,4 @@
-import os
+ import os
 import base64
 from PIL import Image
 from rembg import remove, new_session
