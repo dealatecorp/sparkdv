@@ -2,28 +2,24 @@ import { BrandWordmark, brandText } from '@/components/ui/brand-wordmark';
 import TextRoll from './components/ui/text-roll';
 import { CinematicFooter } from './components/ui/motion-footer';
 import { useAuth } from './components/auth-provider';
-import { rememberProduct } from './lib/recent-products';
 import ChatLauncher from './components/ui/chat-launcher';
 import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { Dock, DockItem } from './components/ui/dock';
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Check,
   Menu,
-  Minus,
-  Plus,
   ShoppingBag,
   User,
   X,
 } from "lucide-react";
-import { products, img, money } from "./data.js";
 
 import { CommerceHome } from './CommerceHome';
-import { ProductImage, productImageSrc } from './components/ui/product-image';
-import { pageMetadata, publicRoutes } from "./seo.js";
+
+const CartDrawer = lazy(() => import('./components/cart-drawer').then(m => ({ default: m.CartDrawer })));
+const CartToast = lazy(() => import('./components/cart-drawer').then(m => ({ default: m.CartToast })));
+const FlyingCartItem = lazy(() => import('./components/cart-drawer').then(m => ({ default: m.FlyingCartItem })));
 
 const CheckoutPage = lazy(() => import('./CheckoutPage'));
 const ScienceGallery = lazy(() => import('./ScienceGallery'));
@@ -43,7 +39,6 @@ const CartPage = lazy(() => import('./SecondaryPages').then(module => ({ default
 const NotFound = lazy(() => import('./SecondaryPages').then(module => ({ default: module.NotFound })));
 
 function App() {
-  const navigate = useNavigate();
   const loc = useLocation();
   const { status: authStatus } = useAuth();
   const accountLabel = authStatus === 'signed-out' ? 'Sign in' : 'Account';
@@ -133,27 +128,38 @@ function App() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [cartOpen, menu]);
+  const hasNavigatedRef = React.useRef(false);
   useEffect(() => {
-    const seo = pageMetadata(loc.pathname, loc.search);
-    document.title = seo.title;
-    const meta = (key, value, attr = 'name') => {
-      let el = document.querySelector('meta[' + attr + '="' + key + '"]');
-      if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.append(el); }
-      el.content = value;
-    };
-    meta('description', seo.description);
-    meta('robots', seo.noindex ? 'noindex, follow' : 'index, follow');
-    for (const [key, value] of Object.entries({title: seo.title, description: seo.description, image: seo.image, url: seo.canonical || '', type: seo.type})) meta('og:' + key, value, 'property');
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (seo.canonical) {
-      if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
-      canonical.href = seo.canonical;
-    } else canonical?.remove();
-    let schema = document.querySelector('#structured-data');
-    if (seo.schema) {
-      if (!schema) { schema = document.createElement('script'); schema.id = 'structured-data'; schema.type = 'application/ld+json'; document.head.append(schema); }
-      schema.textContent = JSON.stringify(seo.schema);
-    } else schema?.remove();
+    if (!hasNavigatedRef.current && loc.pathname === '/') {
+      hasNavigatedRef.current = true;
+      return;
+    }
+    hasNavigatedRef.current = true;
+    let cancelled = false;
+    import('./seo.js').then(({ pageMetadata }) => {
+      if (cancelled) return;
+      const seo = pageMetadata(loc.pathname, loc.search);
+      document.title = seo.title;
+      const meta = (key, value, attr = 'name') => {
+        let el = document.querySelector('meta[' + attr + '="' + key + '"]');
+        if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.append(el); }
+        el.content = value;
+      };
+      meta('description', seo.description);
+      meta('robots', seo.noindex ? 'noindex, follow' : 'index, follow');
+      for (const [key, value] of Object.entries({title: seo.title, description: seo.description, image: seo.image, url: seo.canonical || '', type: seo.type})) meta('og:' + key, value, 'property');
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (seo.canonical) {
+        if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
+        canonical.href = seo.canonical;
+      } else canonical?.remove();
+      let schema = document.querySelector('#structured-data');
+      if (seo.schema) {
+        if (!schema) { schema = document.createElement('script'); schema.id = 'structured-data'; schema.type = 'application/ld+json'; document.head.append(schema); }
+        schema.textContent = JSON.stringify(seo.schema);
+      } else schema?.remove();
+    });
+    return () => { cancelled = true; };
   }, [loc.pathname, loc.search]);
   useEffect(() => {
     if (!cartOpen && !menu) return;
@@ -251,14 +257,11 @@ function App() {
     }
 
     const animId = Date.now() + Math.random();
-    const imgSrc =
-      p.image ||
-      productImageSrc(p);
-
     const newItem = {
       id: animId,
       name: p.name,
-      imgSrc,
+      imgSrc: p.image,
+      product: p,
       startX,
       startY,
       targetX,
@@ -419,254 +422,37 @@ function App() {
       {loc.pathname === '/checkout' ? <footer className="checkout-footer"><strong><BrandWordmark /></strong><span>Questions about your order? <Link to="/contact">Contact our team</Link></span><div><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/shipping">Shipping & returns</Link></div></footer> : <CinematicFooter />}
       <ChatLauncher />
       {cartOpen && (
-        <div
-          className="drawer-backdrop"
-          onMouseDown={(e) =>
-            e.target === e.currentTarget && setCartOpen(false)
-          }
-        >
-          <aside
-            className="cart-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cart-title"
-          >
-            <div className="drawer-head">
-              <div>
-                <p className="eyebrow">Your selection</p>
-                <h2 id="cart-title">
-                  Cart <span className="count-pill">{qty}</span>
-                </h2>
-              </div>
-              <button
-                className="icon-button"
-                aria-label="Close cart"
-                onClick={() => setCartOpen(false)}
-              >
-                <X />
-              </button>
-            </div>
-            {cart.length === 0 ? (
-              <div className="empty-cart">
-                <ShoppingBag size={34} />
-                <h3>Your cart is empty</h3>
-                <p>Browse our products and add items to get started.</p>
-                <Link
-                  className="button button-dark"
-                  to="/products"
-                  onClick={() => setCartOpen(false)}
-                >
-                  Shop products <ArrowRight size={16} />
-                </Link>
-              </div>
-            ) : (
-              <>
-                <div className="cart-items">
-                  {cart.map((item) => (
-                    <div className="cart-item" key={item.slug}>
-                      <div className="cart-thumb">
-                        <img src={productImageSrc(item)} alt="" />
-                      </div>
-                      <div className="cart-item-copy">
-                        <div className="cart-line">
-                          <h3>{item.name}</h3>
-                          <button
-                            className="remove"
-                            onClick={() => remove(item.slug)}
-                          >
-                            Remove
-                          </button>
-                        </div>
-                        <small>{item.variant || item.eyebrow}</small>
-                        <strong>{money(item.price)}</strong>
-                        <div className="quantity">
-                          <button
-                            aria-label={`Decrease ${item.name} quantity`}
-                            onClick={() => update(item.slug, -1)}
-                          >
-                            <Minus size={13} />
-                          </button>
-                          <span>{item.qty}</span>
-                          <button
-                            aria-label={`Increase ${item.name} quantity`}
-                            onClick={() => update(item.slug, 1)}
-                          >
-                            <Plus size={13} />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="cart-bottom">
-                  <div className="subtotal">
-                    <span>Subtotal</span>
-                    <strong>
-                      {money(
-                        cart.reduce((s, i) => s + (i.price || 0) * i.qty, 0),
-                      )}
-                    </strong>
-                  </div>
-                  <small>
-                    Pricing, availability and delivery are confirmed by our
-                    team.
-                  </small>
-                  <button
-                    className="button button-dark checkout"
-                    onClick={() => { setCartOpen(false); navigate('/checkout') }}
-                  >
-                    Continue to checkout <ArrowRight size={16} />
-                  </button>
-                </div>
-              </>
-            )}
-          </aside>
-        </div>
+        <Suspense fallback={null}>
+          <CartDrawer
+            cart={cart}
+            qty={qty}
+            setCartOpen={setCartOpen}
+            update={update}
+            remove={remove}
+          />
+        </Suspense>
       )}
       {toast && (
-        <div className="toast" role="status">
-          <Check size={17} />
-          {toast}
-        </div>
+        <Suspense fallback={null}>
+          <CartToast toast={toast} />
+        </Suspense>
       )}
-      {/* Dynamic Fly-to-Cart Particle Animation */}
-      {flyingItems.map((item) => (
-        <FlyingCartItem key={item.id} item={item} onArrival={handleItemArrival} />
-      ))}
+      {flyingItems.length > 0 && (
+        <Suspense fallback={null}>
+          {flyingItems.map((item) => (
+            <FlyingCartItem key={item.id} item={item} onArrival={handleItemArrival} />
+          ))}
+        </Suspense>
+      )}
     </>
   );
 }
 
-function FlyingCartItem({ item, onArrival }) {
-  const elRef = React.useRef(null);
-
-  useEffect(() => {
-    if (!elRef.current) return;
-    const { startX, startY, targetX, targetY } = item;
-
-    // Curved parabolic trajectory
-    const dx = targetX - startX;
-    const dy = targetY - startY;
-    const dist = Math.hypot(dx, dy);
-    const arcHeight = Math.max(90, Math.min(260, dist * 0.32));
-    const apexY = Math.min(startY, targetY) - arcHeight;
-    const midX = startX + dx * 0.45;
-
-    const keyframes = [
-      {
-        transform: `translate3d(${startX - 36}px, ${startY - 36}px, 0) scale(0.5) rotate(-6deg)`,
-        opacity: 0.3,
-        filter: "drop-shadow(0 4px 10px rgba(14, 165, 233, 0.3))",
-      },
-      {
-        transform: `translate3d(${startX + dx * 0.18 - 36}px, ${apexY - 36}px, 0) scale(1.22) rotate(10deg)`,
-        opacity: 1,
-        filter: "drop-shadow(0 16px 32px rgba(7, 55, 99, 0.4)) drop-shadow(0 0 20px rgba(14, 165, 233, 0.6))",
-        offset: 0.28,
-      },
-      {
-        transform: `translate3d(${midX - 36}px, ${apexY + (targetY - apexY) * 0.25 - 36}px, 0) scale(1.05) rotate(-4deg)`,
-        opacity: 1,
-        filter: "drop-shadow(0 14px 26px rgba(7, 55, 99, 0.35)) drop-shadow(0 0 16px rgba(14, 165, 233, 0.5))",
-        offset: 0.58,
-      },
-      {
-        transform: `translate3d(${targetX - 22}px, ${targetY - 22}px, 0) scale(0.42) rotate(8deg)`,
-        opacity: 0.95,
-        filter: "drop-shadow(0 0 18px rgba(14, 165, 233, 0.8))",
-        offset: 0.88,
-      },
-      {
-        transform: `translate3d(${targetX - 14}px, ${targetY - 14}px, 0) scale(0.12) rotate(0deg)`,
-        opacity: 0,
-        filter: "drop-shadow(0 0 28px rgba(14, 165, 233, 1))",
-      },
-    ];
-
-    const animation = elRef.current.animate(keyframes, {
-      duration: 640,
-      easing: "cubic-bezier(0.2, 0.85, 0.3, 1)",
-      fill: "forwards",
-    });
-
-    animation.onfinish = () => {
-      onArrival(item.id);
-    };
-
-    return () => {
-      try {
-        animation.cancel();
-      } catch { }
-    };
-  }, [item, onArrival]);
-
-  return (
-    <div
-      ref={elRef}
-      className="flying-cart-pill"
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "72px",
-        height: "72px",
-        borderRadius: "22px",
-        background: "radial-gradient(circle at 35% 35%, #ffffff 45%, #f0f9ff 100%)",
-        border: "1.5px solid rgba(14, 165, 233, 0.6)",
-        boxShadow: "0 18px 40px -4px rgba(7, 55, 99, 0.35), 0 0 22px rgba(14, 165, 233, 0.5)",
-        zIndex: 99999,
-        pointerEvents: "none",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "8px",
-        willChange: "transform, opacity, filter",
-      }}
-    >
-      <img
-        src={item.imgSrc}
-        alt=""
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "contain",
-          filter: "drop-shadow(0 4px 8px rgba(7, 55, 99, 0.18))",
-        }}
-      />
-      <span
-        style={{
-          position: "absolute",
-          top: "-6px",
-          right: "-6px",
-          minWidth: "24px",
-          height: "24px",
-          padding: "0 6px",
-          borderRadius: "12px",
-          background: "linear-gradient(135deg, #0284c7, #073763)",
-          color: "#ffffff",
-          fontSize: "11px",
-          fontWeight: 700,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 2px 10px rgba(2, 132, 199, 0.7)",
-          border: "1.5px solid #ffffff",
-        }}
-      >
-        +{item.count || 1}
-      </span>
-    </div>
-  );
-}
 function RoutesView({ add, cartQty, cart, update, remove, completeOrder }) {
   const location = useLocation();
   const { status, user } = useAuth();
   const path = location.pathname;
   const detail = /^\/products\/([^/]+)$/.exec(path)?.[1] || null;
-  const userId = user?.id;
-  useEffect(() => {
-    if (userId && detail && products.some(product => product.slug === detail)) rememberProduct(userId, detail);
-  }, [detail, userId]);
   if (path === "/") return <CommerceHome add={add} />;
   if (path === "/products") return <Catalog key={location.search} add={add} />;
   if (detail) {
@@ -675,7 +461,7 @@ function RoutesView({ add, cartQty, cart, update, remove, completeOrder }) {
     return <ProductDetail slug={detail} add={add} />;
   }
   if (path === "/science") return <SciencePage />;
-  if (path === "/blogs" || (path.startsWith("/blogs/") && publicRoutes.includes(path))) return <ScienceGallery />;
+  if (path === "/blogs" || path.startsWith("/blogs/")) return <ScienceGallery />;
   if (path === "/dentists") return <EditorialPage path="/dentists" />;
   if (path === "/parents") return <EditorialPage path="/parents" />;
   if (path === "/school-program")

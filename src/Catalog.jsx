@@ -1,9 +1,11 @@
 import './subpages.css';
 import './route-utilities.css';
-import React, { lazy, useMemo, useState } from 'react';
+import React, { lazy, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Plus, Search, SlidersHorizontal, ShoppingBag, ShieldCheck, Stethoscope, X } from 'lucide-react';
 import { products, categories, money } from './data.js';
+import { useAuth } from './components/auth-provider';
+import { rememberProduct } from './lib/recent-products';
 import { BrandWordmark, brandText } from './components/ui/brand-wordmark';
 import { ProductImage } from './components/ui/product-image';
 import { PageHero, NotFound } from './components/page-frames';
@@ -295,7 +297,12 @@ export function ProductFamilyDetail({ familySlug, add }) {
   );
 }
 export function ProductDetail({ slug, add }) {
+  const { user } = useAuth();
+  const userId = user?.id;
   const p = products.find((x) => x.slug === slug);
+  useEffect(() => {
+    if (userId && p) rememberProduct(userId, p.slug);
+  }, [userId, p]);
   if (!p) {
     const sourcePath = `/products/${slug}`;
     const source = sourceContent[sourcePath];
