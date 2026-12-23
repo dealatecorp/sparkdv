@@ -591,16 +591,6 @@ html {
   border: 1px solid var(--line);
   min-width: 120px;
 }
-.product-source {
-  padding: 45px 0 75px;
-}
-.product-source .source-article {
-  margin: auto;
-}
-.detail-body,
-.detail-tint {
-  display: none;
-}
 .page-hero {
   padding-block: 70px;
   min-height: 360px;
@@ -611,13 +601,6 @@ html {
 }
 .page-hero .hero-lede {
   font-size: 18px;
-}
-.catalog-content {
-  grid-template-columns: 210px 1fr;
-  gap: 35px;
-}
-.catalog-toolbar {
-  padding-bottom: 25px;
 }
 .search-field input,
 .sort-label,
@@ -686,38 +669,6 @@ html {
 .pro-label,
 .status-label {
   font-size: 10px;
-}
-.detail-hero {
-  gap: 60px;
-  padding-block: 45px 70px;
-}
-.detail-image {
-  height: 620px;
-  background: #f7e9de;
-  border-radius: 0;
-}
-.detail-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 30px;
-}
-.detail-copy h1 {
-  font-size: 56px;
-  line-height: 1.1;
-}
-.detail-lede {
-  font-size: 17px;
-}
-.detail-tags,
-.detail-note,
-.detail-note p,
-.detail-note span {
-  font-size: 13px;
-}
-.detail-subnav {
-  font-size: 14px;
-  top: 90px;
 }
 .breadcrumbs {
   font-size: 13px;
@@ -870,9 +821,6 @@ html.motion-ready .reveal:not(.in-view) {
   .editorial-layout {
     grid-template-columns: 180px 1fr;
     gap: 40px;
-  }
-  .catalog-content {
-    grid-template-columns: 170px 1fr;
   }
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1128,9 +1076,6 @@ html.motion-ready .reveal:not(.in-view) {
   .page-hero .hero-lede {
     font-size: 16px;
   }
-  .catalog-content {
-    grid-template-columns: 1fr;
-  }
   .filters {
     display: flex;
     flex-wrap: wrap;
@@ -1141,9 +1086,6 @@ html.motion-ready .reveal:not(.in-view) {
   }
   .filters > button span {
     margin-left: 12px;
-  }
-  .catalog-toolbar {
-    gap: 20px;
   }
   .search-field {
     width: 100%;
@@ -1170,26 +1112,6 @@ html.motion-ready .reveal:not(.in-view) {
   }
   .product-grid .product-info {
     padding: 20px 0;
-  }
-  .detail-hero {
-    grid-template-columns: 1fr;
-    padding-top: 25px;
-    gap: 30px;
-  }
-  .detail-image {
-    height: 440px;
-  }
-  .detail-copy h1 {
-    font-size: 43px;
-  }
-  .detail-lede {
-    font-size: 16px;
-  }
-  .detail-subnav {
-    top: 76px;
-    font-size: 13px;
-    gap: 25px;
-    padding: 15px 20px;
   }
   .breadcrumbs {
     font-size: 11px;

@@ -120,6 +120,10 @@ export default function ScrollProductHero({
   const rootRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [firstImageReady, setFirstImageReady] = useState(false);
+  useEffect(() => {
+    const image = rootRef.current?.querySelector<HTMLImageElement>('.scroll-hero-product-img');
+    if (image?.complete && image.naturalWidth) setFirstImageReady(true);
+  }, []);
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(true);
   const transitionTimer = useRef<ReturnType<typeof setTimeout>>();
@@ -203,7 +207,7 @@ export default function ScrollProductHero({
   }, []);
 
   useEffect(() => {
-    if (!firstImageReady || !visible) return;
+    if (!firstImageReady || !visible || reduced || !playing || isPaused) return;
     const next = ALL_HERO_SLIDES[(activeSlide + 1) % totalSlides];
     const optimized = images[next.slug as keyof typeof images];
     const image = new Image();
@@ -211,7 +215,7 @@ export default function ScrollProductHero({
     image.srcset = optimized.srcSet;
     image.sizes = '(max-width: 768px) 54vw, 540px';
     image.src = optimized.src;
-  }, [activeSlide, totalSlides, firstImageReady, visible]);
+  }, [activeSlide, totalSlides, firstImageReady, visible, reduced, playing, isPaused]);
 
   // Pause when browser tab is inactive to preserve battery & animations
   useEffect(() => {
@@ -440,12 +444,12 @@ export default function ScrollProductHero({
 
           {/* Slide Indicator Bar & Counter at the bottom */}
           <div className="scroll-hero-indicator-container">
-            {!reduced && <button
+            <button
               type="button"
               className="scroll-hero-playback"
               aria-label={playing ? 'Pause product slideshow' : 'Play product slideshow'}
               onClick={() => setPlaying(value => !value)}
-            >{playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}</button>}
+            >{playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}</button>
             <div
               className="scroll-hero-indicators"
               role="group"

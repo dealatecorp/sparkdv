@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { authRequest, type AccountUser } from '../lib/auth';
 
 type AuthState =
@@ -21,6 +22,7 @@ function sessionState(user: AccountUser | null): AuthState {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>({ status: 'loading', user: null });
   const revision = useRef(0);
+  const homepage = useLocation().pathname === '/';
 
   const refresh = useCallback(async () => {
     const request = ++revision.current;
@@ -41,16 +43,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refresh();
+    // The public hero only links to the account. Resolve the session on entry
+    // to the rest of the site, including direct visits to protected pages.
+    if (!homepage) void refresh();
     const onStorage = (event: StorageEvent) => { if (event.key === sessionEvent) void refresh(); };
     window.addEventListener('storage', onStorage);
-    window.addEventListener('focus', refresh);
+    if (!homepage) window.addEventListener('focus', refresh);
     return () => {
       revision.current++;
       window.removeEventListener('storage', onStorage);
       window.removeEventListener('focus', refresh);
     };
-  }, [refresh]);
+  }, [refresh, homepage]);
 
   return <AuthContext.Provider value={{ state, changeSession, refresh }}>{children}</AuthContext.Provider>;
 }

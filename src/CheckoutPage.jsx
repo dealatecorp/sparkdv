@@ -1,5 +1,7 @@
+import './route-utilities.css';
 import './components/ui/checkout-contact.css';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { recordEvent } from './lib/measurement';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { ProductImage } from './components/ui/product-image';
@@ -12,6 +14,15 @@ export default function CheckoutPage({ cart, update, remove, completeOrder }) {
   const navigate = useNavigate();
   const attempt = useRef(null);
   const inFlight = useRef(false);
+  const checkoutMeasured = useRef(false);
+  useEffect(() => {
+    if (!cart.length || checkoutMeasured.current) return;
+    checkoutMeasured.current = true;
+    recordEvent('begin_checkout', {
+      currency: 'INR', value: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+      items: cart.map(item => ({ item_id: item.slug, quantity: item.qty, price: item.price })),
+    });
+  }, [cart]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 

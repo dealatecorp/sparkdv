@@ -1,3 +1,4 @@
+import '../../route-utilities.css';
 import { BrandWordmark, brandText } from '@/components/ui/brand-wordmark';
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -188,8 +189,7 @@ interface ChatMessage {
   isExternalLink?: boolean;
 }
 
-export function ClinicalChatbot() {
-  const [isOpen, setIsOpen] = useState(false);
+export function ClinicalChatbot({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (open: boolean) => void }) {
   const [activeCategory, setActiveCategory] = useState<
     "popular" | "products" | "science" | "ordering"
   >("popular");
@@ -351,30 +351,6 @@ export function ClinicalChatbot() {
 
   return (
     <>
-      {/* --- Floating Launcher Button (matches user's screenshot layout) --- */}
-      <button
-        onClick={() => setIsOpen((prev) => !prev)}
-        className={cn(
-          "whatsapp group cursor-pointer transition-all duration-300 select-none shadow-md hover:shadow-lg",
-          isOpen ? "bg-[#073763] text-white border-[#073763]" : "bg-white text-[#073763] hover:border-[#073763]"
-        )}
-        aria-label="Toggle SPARK-DV Clinical Chatbot"
-        title="Chat with SPARK-DV"
-        style={{
-          borderRadius: "8px",
-        }}
-      >
-        <span
-          className={cn(
-            "wa-dot transition-transform duration-300",
-            isOpen ? "bg-emerald-400 scale-110" : "bg-[#1fa778]"
-          )}
-        />
-        <span className="font-semibold tracking-tight text-xs sm:text-sm">
-          {brandText(isOpen ? "Close Assistant" : "Chat with SPARK-DV")}
-        </span>
-      </button>
-
       {/* --- Chatbot Modal Window --- */}
       {isOpen && (
         <div

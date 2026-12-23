@@ -1,3 +1,4 @@
+import '../route-utilities.css';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, MessageCircle, Package, RefreshCw, Truck } from 'lucide-react';

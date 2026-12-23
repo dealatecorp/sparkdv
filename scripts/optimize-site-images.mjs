@@ -38,7 +38,7 @@ for (const source of sources) {
   }
   responsive[source.slice(6)] = { width, height, src: variants.at(-1).split(' ')[0], srcSet: variants.join(', ') };
 }
-await sharp('public/images/spark-dv-wordmark.png').webp({ lossless: true, effort: 6 }).toFile('public/images/spark-dv-wordmark.webp');
+await sharp('public/images/spark-dv-wordmark.png').webp({ quality: 82, alphaQuality: 95, effort: 6 }).toFile('public/images/spark-dv-wordmark.webp');
 await fs.writeFile('src/product-images.json', JSON.stringify(productImages, null, 2) + '\n');
 await fs.writeFile('src/responsive-images.json', JSON.stringify(responsive, null, 2) + '\n');
 const currentUrls = new Set(Object.values(responsive).flatMap(image => image.srcSet.split(', ').map(entry => entry.split(' ')[0])));

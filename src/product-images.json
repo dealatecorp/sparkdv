@@ -69,7 +69,7 @@
     "width": 960,
     "height": 640,
     "src": "/assets/products/nanosilver-pro/nanion-kit-960.webp",
-    "srcSet": "/assets/products/nanosilver-pro/nanion-kit-480.webp 480w, /assets/products/nanosilver-pro/nanion-kit-960.webp 960w"
+    "srcSet": "/assets/products/nanosilver-pro/nanion-kit-240.webp 240w, /assets/products/nanosilver-pro/nanion-kit-480.webp 480w, /assets/products/nanosilver-pro/nanion-kit-540.webp 540w, /assets/products/nanosilver-pro/nanion-kit-960.webp 960w"
   },
   "3d-flxpost": {
     "width": 1965,

@@ -611,9 +611,9 @@
 }
 
 .site-header.hero-header-overlay {
-  background: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
-  backdrop-filter: blur(3px);
+  background: #17354d !important;
+  border-bottom: 1px solid #39546a !important;
+  backdrop-filter: none;
   box-shadow: none !important;
   transition: background 0.3s ease, border-color 0.3s ease;
 }
@@ -758,4 +758,13 @@
   color: #fff;
   background: #07376355;
   cursor: pointer;
+}
+
+.site-header.hero-header-overlay :is(a, button):focus-visible {
+  outline: 3px solid #ffc778;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hero-playback { display: none; }
 }

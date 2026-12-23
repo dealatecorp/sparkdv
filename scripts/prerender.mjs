@@ -1,3 +1,4 @@
+import Beasties from 'beasties';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -78,9 +79,12 @@ function routeStyles(route) {
     chunk?.imports?.forEach(collect);
   }
   pageChunks(route).forEach(collect);
+  if (route === '/products' || route.startsWith('/products/')) collect('src/Catalog.jsx');
   return [...css].filter(file => !template.includes(`href="/${file}"`))
     .map(file => `<link rel="stylesheet" crossorigin href="/${escape(file)}">`).join('\n');
 }
+const critical = new Beasties({ path: path.resolve('dist'), publicPath: '/', preload: 'media',
+  inlineFonts: true, preloadFonts: false, pruneSource: false, compress: true, logLevel: 'warn' });
 const allRoutes = [...new Set([...publicRoutes, ...privateRoutes, '/404'])];
 for (const route of allRoutes) {
   const metadata = pageMetadata(route);
@@ -103,7 +107,7 @@ for (const route of allRoutes) {
   if (route !== '/') html = html.replace(/<link rel="preload" as="image"[^>]*>/, '');
   const destination = route === '/' ? 'dist/index.html' : `dist${route}.html`;
   await fs.mkdir(path.dirname(destination), { recursive: true });
-  await fs.writeFile(destination, html);
+  await fs.writeFile(destination, route === '/' ? await critical.process(html) : html);
 }
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicRoutes.map(route => `  <url><loc>${escape(siteOrigin + route)}</loc></url>`).join('\n')}\n</urlset>\n`;
 await fs.writeFile('dist/sitemap.xml', sitemap);
