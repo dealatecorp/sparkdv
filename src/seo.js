@@ -39,7 +39,7 @@ export function pageMetadata(pathname, search = '') {
     || (family ? `Explore ${name} product variants, original packaging and product information from SPARK-DV.`
       : 'Manage your SPARK-DV account and orders, or contact our team for assistance.');
   const image = siteOrigin + (article?.image || (product ? assets[product.slug].local : '/images/logo.png'));
-  const canonical = known ? siteOrigin + canonicalPath : null;
+  const canonical = siteOrigin + canonicalPath;
   const noindex = !known || Boolean(privateTitles[pathname]) || order;
   return {
     title: `${name} | SPARK-DV`, description, image, canonical, noindex,
