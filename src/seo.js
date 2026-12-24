@@ -4,6 +4,11 @@ import { products } from './data.js';
 import assets from './product-assets.json';
 
 export const siteOrigin = 'https://sparkdv.com';
+const canonicalPaths = {
+  '/blogs': '/blogs',
+  '/dentists': '/dentists',
+  '/parents': '/parents',
+};
 const pages = {
   '/': ['Pediatric & Preventive Dentistry', 'Explore SPARK-DV oral care products, dental biomaterials, clinical resources and preventive dentistry programmes.'],
   '/products': ['Dental & Oral Care Products', 'Browse Nanion oral care, pediatric crowns, endodontic files and dental biomaterials from SPARK-DV.'],
@@ -32,7 +37,7 @@ export function pageMetadata(pathname, search = '') {
   const family = ['/products/nanion-pro', '/products/spark-files'].includes(pathname);
   const order = /^\/(manage\/)?orders\/[a-f0-9-]{36}$/.test(pathname);
   const known = Boolean(pages[pathname] || privateTitles[pathname] || product || family || article || order);
-  const canonicalPath = article ? `/blogs/${article.id}` : pathname;
+  const canonicalPath = article ? `/blogs/${article.id}` : canonicalPaths[pathname] || pathname;
   const name = article?.title || product?.name || pages[pathname]?.[0] || privateTitles[pathname]
     || (family ? titles[pathname].title : order ? 'Track order' : 'Page not found');
   const description = article?.summary || product?.desc || pages[pathname]?.[1]
